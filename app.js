@@ -528,7 +528,7 @@ function renderChart(series) {
       {label:"Warning coverage",data:series.map(d=>d.warningPct),yAxisID:"yCoverage",stack:"headlines",backgroundColor:"rgba(217,74,74,.67)",order:1}]},
     options:{...base,scales:{x:{...matchingAxis,stacked:true},
       yCoverage:{type:"linear",stacked:true,position:"left",min:0,max:100,title:title("Parish coverage (%)"),afterFit:aligned},
-      yWeather:{type:"linear",position:"right",title:{display:weather.length>0,text:"°F"},ticks:{display:weather.length>0},
+      yWeather:{type:"linear",position:"right",beginAtZero:false,grace:"5%",title:{display:weather.length>0,text:"°F"},ticks:{display:weather.length>0},
         border:{display:weather.length>0},grid:{drawOnChartArea:false},afterFit:aligned}},
       plugins:{legend:{display:false},tooltip:{callbacks:{
         label(c) {return c.dataset.yAxisID==="yWeather"
