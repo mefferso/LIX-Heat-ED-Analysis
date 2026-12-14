@@ -120,22 +120,30 @@ for(const [id,value] of Object.entries({
 })) document.getElementById(id).value=value;
 
 vm.runInContext('renderWeatherCorrelations()',ctx);
-assert.equal(created,25);
+assert.equal(created,1);
 assert.equal(elements.get('weatherCorrelationTable').children.length,5);
-assert.equal(elements.get('weatherScatterGroups').children.length,5);
+assert.equal(elements.get('weatherScatterGroups').children.length,1);
 assert.equal(elements.get('thresholdCards').children.length,2);
 assert.equal(elements.get('extendedCorrelationTable').children.length,6);
 
 const configs=vm.runInContext('scatterCharts.map(c=>c.config)',ctx);
-const hiConfig=configs.find(c=>c.data.datasets.some(d=>d.label==='108°F advisory criterion'));
+const hiConfig=configs.find(c=>c.data.datasets.some(d=>d.label==='108°F · advisory HI reference'));
 assert.ok(hiConfig);
-assert.ok(hiConfig.data.datasets.some(d=>d.label==='113°F warning criterion'));
+assert.ok(hiConfig.data.datasets.some(d=>d.label==='113°F · warning HI reference'));
 assert.ok(hiConfig.data.datasets.some(d=>d.label==='Approx. 95% local band'));
-assert.ok(configs.some(c=>c.options.scales.x.title.text.includes('Outdoor WBGT')));
+document.getElementById('scatterMetric').value='regional_wbgt_max_f';
+document.getElementById('scatterArea').value='3';
+vm.runInContext('renderWeatherCorrelations()',ctx);
+assert.equal(vm.runInContext('scatterCharts.length',ctx),1);
+assert.ok(vm.runInContext('scatterCharts[0].config.options.scales.x.title.text.includes("Outdoor WBGT")',ctx));
+assert.match(elements.get('weatherScatterGroups').children[0].children[1].textContent,/St\. Mary.*KGAO/);
 
 document.getElementById('areaSelect').value='region:1';
 vm.runInContext('renderWeatherCorrelations()',ctx);
-assert.equal(destroyed,25);
-assert.equal(created,30);
+assert.equal(destroyed,2);
+assert.equal(created,3);
 assert.equal(elements.get('weatherScatterGroups').children.length,1);
+document.getElementById('explorePanel').open=false;
+vm.runInContext('renderWeatherCorrelations()',ctx);
+assert.equal(vm.runInContext('scatterCharts.length',ctx),0);
 console.log('Correlation tests passed: population weighting, rates, WBGT, breakpoint, confidence band, bins, and chart lifecycle.');

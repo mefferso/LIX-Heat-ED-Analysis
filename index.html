@@ -22,6 +22,7 @@
 
   <main>
     <section class="panel controls-panel">
+      <p id="dataCoverage" class="coverage-note" aria-live="polite">Checking published data dates…</p>
       <div class="control-grid">
         <label>
           <span>Area</span>
@@ -62,16 +63,6 @@
         <strong id="meanWarning">—</strong>
         <span class="metric-unit" id="warningDelta">ED visits / day</span>
       </article>
-      <article class="metric-card">
-        <span class="metric-label">Same-day correlation</span>
-        <strong id="corrSame">—</strong>
-        <span class="metric-unit">Pearson r</span>
-      </article>
-      <article class="metric-card">
-        <span class="metric-label">Strongest lag</span>
-        <strong id="bestLag">—</strong>
-        <span class="metric-unit" id="bestLagDetail">0–3 days tested</span>
-      </article>
     </section>
 
     <section class="panel chart-panel">
@@ -86,20 +77,23 @@
           <span><i class="legend-swatch warning"></i>Warning coverage</span>
         </div>
       </div>
-      <fieldset class="weather-controls">
-        <legend>Weather overlays · °F</legend>
-        <label><input type="checkbox" id="weatherHigh"> <span>High temperature</span></label>
-        <label><input type="checkbox" id="weatherLow"> <span>Low temperature</span></label>
-        <label><input type="checkbox" id="weatherAverage"> <span>Average temperature</span></label>
-        <label><input type="checkbox" id="weatherHeatIndex"> <span>Peak heat index</span></label>
-      </fieldset>
-      <div id="weatherLegend" class="weather-legend"></div>
-      <div class="chart-wrap"><canvas id="timelineChart"></canvas></div>
+      <p class="chart-caption">Daily ED visits per 100,000 residents. A gap means no reported value, not zero.</p>
+      <div class="outcome-chart"><canvas id="timelineChart" role="img" aria-label="Daily heat-related emergency department visits per 100,000"></canvas></div>
+      <label class="compact-control timeline-control"><span>Weather in the lower panel</span>
+        <select id="timelineMetric">
+          <option value="peak_heat_index_f">Peak heat index</option>
+          <option value="high_f">High temperature</option>
+          <option value="low_f">Low temperature</option>
+          <option value="average_f">Average temperature</option>
+          <option value="regional_wbgt_max_f">Outdoor WBGT</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+      <div class="exposure-chart"><canvas id="exposureChart" role="img" aria-label="Parish headline coverage and selected weather metric by day"></canvas></div>
       <p class="chart-caption">Headline coverage is the percentage of selected LIX Louisiana parishes under a heat headline at any point during the local calendar day. Warning coverage takes precedence when both products occurred in a parish that day.</p>
     </section>
 
-    <section class="two-column">
-      <section class="panel">
+    <section class="panel comparison-panel">
         <div class="panel-heading compact">
           <div>
             <p class="eyebrow dark">HEADLINE COMPARISON</p>
@@ -112,9 +106,96 @@
             <tbody id="categoryTable"></tbody>
           </table>
         </div>
+    </section>
+
+    <section id="healthImpactPanel" class="panel impact-panel" aria-labelledby="healthImpactTitle">
+      <div class="panel-heading">
+        <div class="impact-intro">
+          <p class="eyebrow dark">HEALTH-IMPACT THRESHOLDS</p>
+          <h2 id="healthImpactTitle">When does peak heat index identify an unusually bad health day?</h2>
+          <p class="correlation-note">This panel uses the selected area’s full May–September archive. The timeline season and date controls do not change this panel.</p>
+        </div>
+      </div>
+
+      <div class="impact-controls">
+        <label><span>High-impact health day</span><select id="impactBenchmark">
+          <option value="0.95" selected>≥95th-percentile ED rate · CDC-style benchmark</option>
+          <option value="0.90">≥90th-percentile ED rate · sensitivity check</option>
+        </select></label>
+        <label><span>Evaluation period</span><select id="impactPeriod">
+          <option value="all" selected>May–September</option>
+          <option value="early">May–June</option>
+          <option value="peak">July–August</option>
+          <option value="late">September</option>
+        </select></label>
+        <label><span>Compare with 108°F observed HI</span><select id="impactCandidate">
+          <option value="104">104°F</option>
+          <option value="105">105°F</option>
+          <option value="106" selected>106°F</option>
+          <option value="107">107°F</option>
+          <option value="108">108°F</option>
+          <option value="109">109°F</option>
+          <option value="110">110°F</option>
+          <option value="111">111°F</option>
+        </select></label>
+      </div>
+      <p id="impactScope" class="correlation-note" aria-live="polite">Loading the local LDH + weather archive…</p>
+
+      <div class="impact-benchmark-grid" aria-label="Local warm-season ED rate percentiles">
+        <article class="impact-card"><span>Median warm-season ED rate</span><strong id="impactMedianRate">—</strong><small>visits /100k population</small></article>
+        <article class="impact-card"><span>90th-percentile ED rate</span><strong id="impactP90Rate">—</strong><small>visits /100k population</small></article>
+        <article class="impact-card"><span>95th-percentile ED rate</span><strong id="impactP95Rate">—</strong><small>visits /100k population</small></article>
+        <article class="impact-card"><span>Complete warm-season days</span><strong id="impactPairedDays">—</strong><small>May–September archive</small></article>
+      </div>
+
+      <div class="impact-operational-grid" aria-label="Retrospective heat-index comparison">
+        <article class="impact-card"><span>Chance at ≥108°F</span><strong id="impact108Risk">—</strong><small>selected high-impact definition</small></article>
+        <article class="impact-card"><span>108°F sensitivity</span><strong id="impact108Sensitivity">—</strong><small>share of high-impact days captured</small></article>
+        <article class="impact-card"><span id="impactCandidateLabel">Chance at ≥106°F</span><strong id="impactCandidateRisk">—</strong><small>comparison threshold</small></article>
+      </div>
+
+      <p id="impactComparisonSummary" class="impact-summary">Waiting for complete paired data…</p>
+
+      <section class="impact-subsection" aria-labelledby="impactHoldoutTitle">
+        <h3 id="impactHoldoutTitle">What changes in a season left out of the benchmark?</h3>
+        <div class="impact-tradeoff"><canvas id="impactHoldoutChart" role="img" aria-label="Change in flagged days and high-impact days caught versus 108 degrees, by held-out season"></canvas></div>
+        <p class="correlation-note">For each season, the ED-rate cutoff is calculated from the other seasons before evaluating the selected period. Bars are candidate minus 108°F. The interval estimates the share of changed days that were high-impact, resampling calendar weeks within the held-out season; sparse cases show no interval.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Held-out season</th><th>Paired days</th><th>ED cutoff /100k</th><th>High-impact days</th><th>Δ flagged</th><th>Δ caught</th><th>Share of changed days high-impact (95% interval)</th></tr></thead>
+          <tbody id="impactHoldoutTable"></tbody>
+        </table></div>
       </section>
 
-      <section class="panel">
+      <section class="impact-subsection" aria-labelledby="impactProbabilityTitle">
+        <h3 id="impactProbabilityTitle">Observed frequency of a high-impact ED day by peak heat index</h3>
+        <div class="impact-chart-wrap"><canvas id="impactProbabilityChart"></canvas></div>
+        <p class="correlation-note">Each point is a 2°F heat-index bin with at least eight complete days. The health-event cutoff is fixed from the full local May–September archive, so changing the evaluation period does not redefine what counts as a high-impact day.</p>
+      </section>
+
+      <section class="impact-subsection" aria-labelledby="impactThresholdTableTitle">
+        <h3 id="impactThresholdTableTitle">What would different heat-index triggers capture?</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Peak HI trigger</th><th>Days ≥ trigger</th><th>High-impact probability</th><th>Sensitivity</th><th>Specificity</th><th>Risk ratio</th><th>Days vs 108°</th><th>High-impact days vs 108°</th></tr></thead>
+          <tbody id="impactThresholdTable"></tbody>
+        </table></div>
+        <p id="impactThresholdTableNote" class="correlation-note"></p>
+      </section>
+
+      <section class="impact-subsection" aria-labelledby="impactSeasonTitle">
+        <h3 id="impactSeasonTitle">Does the relationship look different through the season?</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Period</th><th>Days</th><th>All-day high-impact frequency</th><th>P(high impact | HI ≥106°)</th><th>P(high impact | HI ≥108°)</th><th>P(high impact | HI ≥113°)</th></tr></thead>
+          <tbody id="impactSeasonTable"></tbody>
+        </table></div>
+        <p class="correlation-note">This seasonal split can flag timing differences worth investigating, but by itself it does not prove acclimatization; the heat-index distribution and other seasonal factors also change.</p>
+      </section>
+
+      <p class="impact-method-note"><strong>CDC connection:</strong> CDC has used each HHS region's 95th percentile of daily warm-season heat-related ED visit rates to identify unusually high health-impact days. This page adapts that percentile idea to the local LDH series, then asks which local peak-HI thresholds capture those days. The numbers are <strong>not</strong> directly mixed with CDC rates because CDC reports HRI visits per 100,000 all-cause ED visits, while this local LDH analysis uses visits per 100,000 population. <a href="https://www.cdc.gov/mmwr/volumes/73/wr/mm7315a1.htm" target="_blank" rel="noopener">CDC methodology</a>.</p>
+      <p class="impact-method-note"><strong>Operational interpretation:</strong> a lower candidate trigger can increase sensitivity while also increasing the number of flagged days. This section quantifies that tradeoff; it does not replay an advisory or test a new NWS criterion. The <a href="https://www.weather.gov/lix/wwa_criteria">LIX criteria</a> also include dry-bulb alternatives (103°F advisory; 105°F warning), which are not tested here.</p>
+    </section>
+
+    <details class="panel correlation-panel" id="explorePanel">
+      <summary>Explore weather relationships, lag and adjusted models</summary>      <section class="panel">
         <div class="panel-heading compact">
           <div>
             <p class="eyebrow dark">LAG TEST</p>
@@ -129,16 +210,22 @@
         </div>
         <p class="chart-caption">A +1 day lag compares today's headline exposure with tomorrow's ED visits. Correlation is exploratory and does not establish causation.</p>
       </section>
-    </section>
 
-    <section class="panel correlation-panel" aria-labelledby="correlationTitle">
       <div class="panel-heading">
         <div>
           <p class="eyebrow dark">WEATHER + ED VISITS</p>
-          <h2 id="correlationTitle">Which weather variable tracks ED visits best?</h2>
+          <h2 id="correlationTitle">How do weather and ED visits vary together?</h2>
         </div>
       </div>
       <div class="correlation-controls">
+        <label><span>Plot region</span><select id="scatterArea"></select></label>
+        <label><span>Plot exposure</span><select id="scatterMetric">
+          <option value="peak_heat_index_f">Peak heat index</option>
+          <option value="high_f">High temperature</option>
+          <option value="low_f">Low temperature</option>
+          <option value="average_f">Average temperature</option>
+          <option value="regional_wbgt_max_f">Outdoor WBGT</option>
+        </select></label>
         <label><span>ED response</span><select id="weatherLag">
           <option value="0">Same day</option><option value="1">1 day later</option>
           <option value="2">2 days later</option><option value="3">3 days later</option>
@@ -158,7 +245,7 @@
           </div>
         </div>
         <div id="thresholdCards" class="threshold-grid"></div>
-        <p class="correlation-note">The breakpoint is a continuous two-slope fit searched over the middle 60% of observed exposure values. The interval is a bootstrap diagnostic, not an official hazard threshold. Peak-HI plots also show the current LIX 108°F advisory and 113°F warning criteria for reference.</p>
+        <p class="correlation-note">The breakpoint is a continuous two-slope fit searched over the middle 60% of observed exposure values. The interval is a bootstrap diagnostic, not an official hazard threshold. The 108°F and 113°F lines are HI references, not full issuance rules.</p>
       </section>
 
       <div class="table-wrap"><table>
@@ -190,7 +277,7 @@
             <option value="jja">June–August only</option>
           </select></label>
         </div>
-        <p class="correlation-note">These archive-level models use region-day ED counts with a log(population) offset, a cubic spline for each exposure, and adjustment for year, month, day-of-week, plus region in the combined-CWA model. Negative binomial is preferred; Poisson is used only if that fit fails. Lower ΔAIC indicates better relative fit. The rate ratio compares the model response at the 90th exposure percentile with the median.</p>
+        <p class="correlation-note">These archive-level models use region-day ED counts with a log(population) offset, a cubic spline for each exposure, and adjustment for year, month, day-of-week, plus region in the combined-CWA model. Negative binomial is preferred; Poisson is used only if that fit fails. ΔAIC is shown only for models fitted to identical region-days and the same likelihood family. This is an in-sample comparison, not forecast skill. The rate ratio compares the model response at the 90th exposure percentile with the median.</p>
         <div class="table-wrap"><table>
           <thead><tr><th>Exposure</th><th>Model</th><th>n</th><th>ΔAIC</th><th>P50 → P90</th><th>Adjusted RR</th></tr></thead>
           <tbody id="adjustedModelTable"></tbody>
@@ -198,83 +285,7 @@
       </section>
 
       <div id="weatherScatterGroups"></div>
-    </section>
-
-    <section id="healthImpactPanel" class="panel impact-panel" aria-labelledby="healthImpactTitle">
-      <div class="panel-heading">
-        <div class="impact-intro">
-          <p class="eyebrow dark">HEALTH-IMPACT THRESHOLDS</p>
-          <h2 id="healthImpactTitle">When does peak heat index identify an unusually bad health day?</h2>
-          <p class="correlation-note">This is a separate archive-level analysis of the same LDH + weather pairs. It does not replace or alter the correlation work above.</p>
-        </div>
-      </div>
-
-      <div class="impact-controls">
-        <label><span>High-impact health day</span><select id="impactBenchmark">
-          <option value="0.95" selected>≥95th-percentile ED rate · CDC-style benchmark</option>
-          <option value="0.90">≥90th-percentile ED rate · sensitivity check</option>
-        </select></label>
-        <label><span>Evaluation period</span><select id="impactPeriod">
-          <option value="all" selected>May–September</option>
-          <option value="early">May–June</option>
-          <option value="peak">July–August</option>
-          <option value="late">September</option>
-        </select></label>
-        <label><span>Compare with current 108°F advisory</span><select id="impactCandidate">
-          <option value="104">104°F</option>
-          <option value="105">105°F</option>
-          <option value="106" selected>106°F</option>
-          <option value="107">107°F</option>
-          <option value="108">108°F</option>
-          <option value="109">109°F</option>
-          <option value="110">110°F</option>
-          <option value="111">111°F</option>
-        </select></label>
-      </div>
-      <p id="impactScope" class="correlation-note" aria-live="polite">Loading the local LDH + weather archive…</p>
-
-      <div class="impact-benchmark-grid" aria-label="Local warm-season ED rate percentiles">
-        <article class="impact-card"><span>Median warm-season ED rate</span><strong id="impactMedianRate">—</strong><small>visits /100k population</small></article>
-        <article class="impact-card"><span>90th-percentile ED rate</span><strong id="impactP90Rate">—</strong><small>visits /100k population</small></article>
-        <article class="impact-card"><span>95th-percentile ED rate</span><strong id="impactP95Rate">—</strong><small>visits /100k population</small></article>
-        <article class="impact-card"><span>Complete warm-season days</span><strong id="impactPairedDays">—</strong><small>May–September archive</small></article>
-      </div>
-
-      <div class="impact-operational-grid" aria-label="Operational threshold diagnostics">
-        <article class="impact-card"><span>Chance at ≥108°F</span><strong id="impact108Risk">—</strong><small>selected high-impact definition</small></article>
-        <article class="impact-card"><span>108°F sensitivity</span><strong id="impact108Sensitivity">—</strong><small>share of high-impact days captured</small></article>
-        <article class="impact-card"><span id="impactCandidateLabel">Chance at ≥106°F</span><strong id="impactCandidateRisk">—</strong><small>comparison threshold</small></article>
-      </div>
-
-      <p id="impactComparisonSummary" class="impact-summary">Waiting for complete paired data…</p>
-
-      <section class="impact-subsection" aria-labelledby="impactProbabilityTitle">
-        <h3 id="impactProbabilityTitle">Probability of a high-impact ED day by peak heat index</h3>
-        <div class="impact-chart-wrap"><canvas id="impactProbabilityChart"></canvas></div>
-        <p class="correlation-note">Each point is a 2°F heat-index bin with at least eight complete days. The health-event cutoff is fixed from the full local May–September archive, so changing the evaluation period does not redefine what counts as a high-impact day.</p>
-      </section>
-
-      <section class="impact-subsection" aria-labelledby="impactThresholdTableTitle">
-        <h3 id="impactThresholdTableTitle">What would different heat-index triggers capture?</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Peak HI trigger</th><th>Days ≥ trigger</th><th>High-impact probability</th><th>Sensitivity</th><th>Specificity</th><th>Risk ratio</th><th>Days vs 108°</th><th>High-impact days vs 108°</th></tr></thead>
-          <tbody id="impactThresholdTable"></tbody>
-        </table></div>
-        <p id="impactThresholdTableNote" class="correlation-note"></p>
-      </section>
-
-      <section class="impact-subsection" aria-labelledby="impactSeasonTitle">
-        <h3 id="impactSeasonTitle">Does the relationship look different through the season?</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th>Period</th><th>Days</th><th>All-day high-impact frequency</th><th>P(high impact | HI ≥106°)</th><th>P(high impact | HI ≥108°)</th><th>P(high impact | HI ≥113°)</th></tr></thead>
-          <tbody id="impactSeasonTable"></tbody>
-        </table></div>
-        <p class="correlation-note">This seasonal split can flag timing differences worth investigating, but by itself it does not prove acclimatization; the heat-index distribution and other seasonal factors also change.</p>
-      </section>
-
-      <p class="impact-method-note"><strong>CDC connection:</strong> CDC has used each HHS region's 95th percentile of daily warm-season heat-related ED visit rates to identify unusually high health-impact days. This page adapts that percentile idea to the local LDH series, then asks which local peak-HI thresholds capture those days. The numbers are <strong>not</strong> directly mixed with CDC rates because CDC reports HRI visits per 100,000 all-cause ED visits, while this local LDH analysis uses visits per 100,000 population. <a href="https://www.cdc.gov/mmwr/volumes/73/wr/mm7315a1.htm" target="_blank" rel="noopener">CDC methodology</a>.</p>
-      <p class="impact-method-note"><strong>Operational interpretation:</strong> a lower candidate trigger can increase sensitivity while also increasing the number of flagged days. This section quantifies that tradeoff; it does not by itself define a new NWS advisory criterion.</p>
-    </section>
+    </details>
 
     <section id="noLdhPanel" class="panel no-data hidden">
       <h2>LDH automation is unavailable right now.</h2>

@@ -315,3 +315,9 @@ before committing their output. Observation gaps that fail the 75% coverage rule
 missing rather than being interpolated.
 
 Population values come from the 2020 U.S. Census PL 94-171 Louisiana parish population table and are stored in `config/geography.json`.
+
+### Reading the retrospective dashboard
+- Data-date labels are independent: the end of the latest LDH ED series does not advance when airport weather or WBGT updates. The timeline uses the selected dates; the impact panel uses the area’s full May–September archive and its own evaluation-period control.
+- The timeline aligns ED visits per 100,000 above headline coverage and one optional regional weather metric. Coverage is the fraction of LIX parishes, not population under alert. Blank ED dates are not zeros.
+- Peak-HI scenarios compare observed regional maxima with 108°F, not advisory issuances or forecast skill. The season-by-season view learns the health benchmark from the other years. It reports signed differences in flagged days and high-impact days caught, with descriptive calendar-week block intervals when enough episodes support them. This does not test the dry-bulb criteria or clinical causality.
+- The adjusted table uses a common complete dataset for the five core exposures, then applies one shared 1st–99th percentile tail mask. Further missing values in an extended metric are allowed for its individual fit, but suppress its ΔAIC. ΔAIC is calculated only for identical region-days and within a common likelihood family; legacy outputs without a comparison receipt do not receive a ranking.

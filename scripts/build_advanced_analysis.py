@@ -105,12 +105,6 @@ def fit_one(data, metric, include_region):
     if len(d) < 80 or d[metric].nunique() < 8:
         return {"n": int(len(d)), "status": "insufficient_data"}
 
-    # Avoid spline knots becoming unstable from tiny extreme tails.
-    qlo, qhi = d[metric].quantile([0.01, 0.99])
-    d = d[(d[metric] >= qlo) & (d[metric] <= qhi)].copy()
-    if len(d) < 80:
-        return {"n": int(len(d)), "status": "insufficient_data"}
-
     terms = [f"bs({metric}, df=4, degree=3)", "C(year)", "C(month)", "C(dow)"]
     if include_region:
         terms.append("C(ldh_region)")
@@ -120,11 +114,18 @@ def fit_one(data, metric, include_region):
     kind = "negative_binomial"
     try:
         model = smf.negativebinomial(formula, data=d, offset=offset).fit(disp=0, maxiter=200)
+        if not model.mle_retvals.get("converged") or not math.isfinite(float(model.aic)):
+            raise ValueError("Negative-binomial fit did not converge with finite AIC")
     except Exception:
         kind = "poisson_fallback"
-        model = smf.glm(
-            formula, data=d, family=sm.families.Poisson(), offset=offset
-        ).fit()
+        try:
+            model = smf.glm(
+                formula, data=d, family=sm.families.Poisson(), offset=offset
+            ).fit()
+            if not model.converged or not math.isfinite(float(model.aic)):
+                return {"n": int(len(d)), "status": "not_converged"}
+        except (ValueError, ArithmeticError, np.linalg.LinAlgError):
+            return {"n": int(len(d)), "status": "fit_failed"}
 
     p50, p90 = [float(x) for x in d[metric].quantile([0.50, 0.90])]
     prototype = d.iloc[[len(d)//2]].copy()
@@ -153,18 +154,37 @@ def model_group(df, regions, summer_only=False):
     if summer_only:
         d = d[d["date"].dt.month.isin([6, 7, 8])]
     include_region = len(regions) > 1
+    core_keys = [key for key, _, _ in METRICS[:5]]
+    common = d.replace([np.inf, -np.inf], np.nan).dropna(
+        subset=[*core_keys, "ed_visits", "health_population_2020"]
+    )
+    common = common[common["health_population_2020"].gt(0)]
+    # Define one tail mask from the same complete rows before fitting any metric.
+    keep = pd.Series(True, index=common.index)
+    for key in core_keys:
+        lo, hi = common[key].quantile([0.01, 0.99])
+        keep &= common[key].between(lo, hi)
+    common = common.loc[keep]
     results = {}
+    families = {}
     for key, label, unit in METRICS:
-        result = fit_one(d, key, include_region)
+        if key in common:
+            sample = common.loc[np.isfinite(common[key])]
+            result = fit_one(sample, key, include_region)
+        else:
+            sample = common.iloc[0:0]
+            result = {"n": 0, "status": "unavailable"}
         result["label"] = label
         result["unit"] = unit
         results[key] = result
-    valid = [(k, v["aic"]) for k, v in results.items()
-             if v.get("status") == "ok" and v.get("aic") is not None]
-    if valid:
-        best = min(a for _, a in valid)
-        for k, aic in valid:
-            results[k]["delta_aic"] = float(aic - best)
+        if result.get("status") == "ok" and result.get("aic") is not None and sample.index.equals(common.index):
+            families.setdefault(result["model"], []).append(key)
+    for keys in families.values():
+        if len(keys) < 2:
+            continue
+        best = min(results[key]["aic"] for key in keys)
+        for key in keys:
+            results[key]["delta_aic"] = float(results[key]["aic"] - best)
     return results
 
 
@@ -182,10 +202,12 @@ def main():
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "status": "ok",
+        "comparison_version": 2,
         "method": (
             "Region-day count models with log(population) offset; cubic B-spline exposure; "
             "adjusted for year, month, day-of-week, and region for combined models. "
-            "Discrete negative binomial preferred; Poisson fallback if fitting fails."
+            "One complete core exposure cohort with a shared 1st–99th percentile tail screen per group and period. "
+            "Discrete negative binomial preferred; Poisson fallback if fitting fails. ΔAIC only within identical rows and likelihood family."
         ),
         "groups": {},
     }

@@ -8,6 +8,7 @@
 const IMPACT_WARM_MONTHS = new Set([5, 6, 7, 8, 9]);
 const IMPACT_TABLE_THRESHOLDS = [104, 105, 106, 107, 108, 109, 110, 111, 113];
 let impactProbabilityChart = null;
+let impactHoldoutChart = null;
 let impactListenersAttached = false;
 
 function impactFinite(value) {
@@ -97,7 +98,7 @@ function impactRiskBins(rows, eventCutoff, width = 2, minCount = 8) {
   );
   if (!source.length) return [];
   const min = Math.floor(Math.min(...source.map((row) => row.peak_heat_index_f)) / width) * width;
-  const max = Math.ceil(Math.max(...source.map((row) => row.peak_heat_index_f)) / width) * width;
+  const max = (Math.floor(Math.max(...source.map((row) => row.peak_heat_index_f)) / width) + 1) * width;
   const bins = [];
   for (let lo = min; lo < max; lo += width) {
     const members = source.filter((row) => row.peak_heat_index_f >= lo && row.peak_heat_index_f < lo + width);
@@ -129,6 +130,82 @@ function impactThresholdDelta(rows, eventCutoff, candidate, current = 108) {
     events,
     direction: candidate < current ? "lower" : "higher"
   };
+}
+
+function impactWeekInterval(rows, cutoff, candidate, baseline=108) {
+  const weeks = new Map();
+  for (const row of rows) {
+    const day = Math.floor(Date.parse(row.date+"T00:00:00Z")/86400000);
+    if (!Number.isFinite(day)) continue;
+    const week = Math.floor((day + 3)/7); // Monday-start, no block crosses missing dates.
+    const block = weeks.get(week) || [0,0];
+    const changed = (row.peak_heat_index_f>=candidate)!==(row.peak_heat_index_f>=baseline);
+    if (changed) { block[0]++; if (row.yRate>=cutoff) block[1]++; }
+    weeks.set(week,block);
+  }
+  const blocks = [...weeks.values()];
+  // Suppress intervals when only one or two episodes drive either outcome.
+  if (blocks.length<8 || blocks.filter(b=>b[1]>0).length<3 ||
+      blocks.filter(b=>b[0]>b[1]).length<3) return null;
+  let seed=20261214;
+  const ratios=[];
+  for(let i=0;i<1000;i++){
+    let n=0,e=0;
+    for(let j=0;j<blocks.length;j++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const b=blocks[Math.floor(seed/4294967296*blocks.length)];
+      n+=b[0];e+=b[1];
+    }
+    if(n) ratios.push(e/n);
+  }
+  return ratios.length>=900?[impactQuantile(ratios,.025),impactQuantile(ratios,.975)]:null;
+}
+
+function impactSeasonHoldouts(allRows, quantile, period, candidate) {
+  const valid=impactWarmSeason(allRows).filter(r=>Number.isFinite(r.yRate)&&Number.isFinite(r.peak_heat_index_f));
+  const years=[...new Set(valid.map(r=>r.date.slice(0,4)))].sort();
+  if(years.length<2)return [];
+  return years.map(year=>{
+    const train=valid.filter(r=>!r.date.startsWith(year+"-"));
+    const test=impactPeriodRows(valid.filter(r=>r.date.startsWith(year+"-")),period);
+    const cutoff=impactQuantile(train.map(r=>r.yRate),quantile);
+    const delta=impactThresholdDelta(test,cutoff,candidate);
+    const sign=delta.direction==="higher"?-1:1;
+    return {year,trainingN:train.length,cutoff,n:test.length,
+      highImpact:test.filter(r=>r.yRate>=cutoff).length,
+      days:sign*delta.days,events:sign*delta.events,direction:delta.direction,
+      interval:impactWeekInterval(test,cutoff,candidate)};
+  }).filter(f=>f.n>0);
+}
+
+function renderImpactHoldouts(allRows, q, period, candidate) {
+  const canvas=document.getElementById("impactHoldoutChart");
+  const body=document.getElementById("impactHoldoutTable");
+  if(!canvas||!body)return;
+  if(impactHoldoutChart)impactHoldoutChart.destroy();
+  const folds=impactSeasonHoldouts(allRows,q,period,candidate);
+  const signed=n=>n>0?"+"+n:String(n||0);
+  body.replaceChildren();
+  if(!folds.length){
+    const tr=document.createElement("tr"),td=document.createElement("td");
+    td.colSpan=7;td.textContent="At least two seasons and paired evaluation days are needed.";tr.appendChild(td);body.appendChild(tr);
+  }
+  for(const f of folds){
+    const tr=document.createElement("tr");
+    const share=f.days?impactPct(f.events/f.days,1):"—";
+    const bounds=f.interval?" ("+f.interval.map(v=>impactPct(v,0)).join("–")+")":f.days?" (too sparse for interval)":"";
+    [f.year,f.n,impactRate(f.cutoff),f.highImpact,signed(f.days),signed(f.events),share+bounds].forEach(v=>{
+      const td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  }
+  if(typeof Chart==="undefined")return;
+  impactHoldoutChart=new Chart(canvas.getContext("2d"),{type:"bar",data:{
+    labels:folds.map(f=>f.year),datasets:[
+      {label:"Change in days flagged",data:folds.map(f=>f.days),backgroundColor:"#236fa1"},
+      {label:"Change in high-impact days caught",data:folds.map(f=>f.events),backgroundColor:"#c57b16"}
+    ]},options:{indexAxis:"y",maintainAspectRatio:false,animation:false,
+      scales:{x:{title:{display:true,text:"Days vs. 108°F observed-HI reference"},ticks:{precision:0}}}}});
 }
 
 function impactPct(value, digits = 0) {
@@ -176,19 +253,19 @@ function renderImpactProbabilityChart(rows, eventCutoff, percentileLabel) {
   const maxProbability = bins.length ? Math.max(...bins.map((b) => b.probability * 100)) : 0;
   const yMax = Math.min(100, Math.max(20, Math.ceil(maxProbability / 10) * 10));
   const datasets = [{
-    type: "line",
-    label: `Probability of ≥${percentileLabel} ED-rate day`,
+    type: "scatter",
+    label: `Observed frequency of ≥${percentileLabel} ED-rate day`,
     data: bins.map((b) => ({x: b.mid, y: b.probability * 100, ...b})),
     borderColor: "#17212b",
     backgroundColor: "#17212b",
     borderWidth: 2.5,
     pointRadius: 4,
     pointHoverRadius: 6,
-    tension: 0.18
+    showLine: false
   }];
   datasets.push({
     type: "line",
-    label: "108°F advisory criterion",
+    label: "108°F · advisory HI reference",
     data: [{x: 108, y: 0}, {x: 108, y: yMax}],
     borderColor: "#c57b16",
     borderDash: [6, 4],
@@ -197,7 +274,7 @@ function renderImpactProbabilityChart(rows, eventCutoff, percentileLabel) {
   });
   datasets.push({
     type: "line",
-    label: "113°F warning criterion",
+    label: "113°F · warning HI reference",
     data: [{x: 113, y: 0}, {x: 113, y: yMax}],
     borderColor: "#c23b3b",
     borderDash: [6, 4],
@@ -215,7 +292,7 @@ function renderImpactProbabilityChart(rows, eventCutoff, percentileLabel) {
       parsing: false,
       scales: {
         x: {type: "linear", title: {display: true, text: "Daily peak heat index (°F)"}},
-        y: {beginAtZero: true, max: yMax, title: {display: true, text: `Chance of ≥${percentileLabel} ED-rate day`}, ticks: {callback: (v) => v + "%"}}
+        y: {beginAtZero: true, max: yMax, title: {display: true, text: `Observed frequency of ≥${percentileLabel} ED-rate day`}, ticks: {callback: (v) => v + "%"}}
       },
       plugins: {
         legend: {labels: {boxWidth: 12}},
@@ -251,8 +328,8 @@ function renderImpactThresholdTable(rows, eventCutoff, candidate) {
       daysVs108 = `+${delta.days}`;
       eventsVs108 = `+${delta.events}`;
     } else if (delta.direction === "higher") {
-      daysVs108 = `−${delta.days}`;
-      eventsVs108 = `−${delta.events}`;
+      daysVs108 = delta.days ? `−${delta.days}` : "0";
+      eventsVs108 = delta.events ? `−${delta.events}` : "0";
     }
     const cells = [
       threshold + "°F",
@@ -267,7 +344,7 @@ function renderImpactThresholdTable(rows, eventCutoff, candidate) {
     cells.forEach((value, index) => {
       const td = document.createElement("td");
       td.textContent = value;
-      if (index === 0 && threshold === 108) td.textContent += " · current";
+      if (index === 0 && threshold === 108) td.textContent += " · HI reference";
       if (index === 0 && threshold === candidate && threshold !== 108) td.textContent += " · compare";
       tr.appendChild(td);
     });
@@ -275,7 +352,7 @@ function renderImpactThresholdTable(rows, eventCutoff, candidate) {
   }
   const note = document.getElementById("impactThresholdTableNote");
   if (note) {
-    note.textContent = `Sensitivity = share of high-impact days captured at or above the HI threshold. Specificity = share of other days kept below it. RR compares high-impact-day risk above vs. below the threshold (95% CI in parentheses). Current 108°F captures ${impactPct(currentStats.sensitivity, 0)} of selected high-impact days in this evaluation period.`;
+    note.textContent = `Sensitivity = share of high-impact days captured at or above the HI threshold. Specificity = share of other days kept below it. RR compares high-impact-day risk above vs. below the threshold (95% CI in parentheses). The 108°F observed-HI scenario captures ${impactPct(currentStats.sensitivity, 0)} of selected high-impact days in this evaluation period.`;
   }
 }
 
@@ -369,13 +446,14 @@ function renderHealthImpactAnalysis() {
     } else if (candidate > 108) {
       summary.textContent = `In this archive, raising a hypothetical trigger from 108°F to ${candidate}°F would remove ${delta.days} flagged days but miss ${delta.events} ≥${percentileLabel} ED-rate days that were captured at 108°F. Sensitivity changes from ${impactPct(current.sensitivity, 0)} to ${impactPct(compare.sensitivity, 0)}.`;
     } else {
-      summary.textContent = `The comparison threshold is the current 108°F advisory criterion. It captures ${impactPct(current.sensitivity, 0)} of ≥${percentileLabel} ED-rate days in the selected evaluation period; ${impactPct(current.eventProbability, 1)} of days reaching ≥108°F are high-impact days by this definition.`;
+      summary.textContent = `The comparison threshold is the current 108°F · advisory HI reference. It captures ${impactPct(current.sensitivity, 0)} of ≥${percentileLabel} ED-rate days in the selected evaluation period; ${impactPct(current.eventProbability, 1)} of days reaching ≥108°F are high-impact days by this definition.`;
     }
   }
 
   renderImpactProbabilityChart(rows, eventCutoff, percentileLabel);
   renderImpactThresholdTable(rows, eventCutoff, candidate);
   renderImpactSeasonTable(allRows, eventCutoff);
+  renderImpactHoldouts(allRows, benchmarkQ, period, candidate);
 }
 
 function initHealthImpactAnalysis() {
@@ -411,5 +489,6 @@ if (typeof module !== "undefined") module.exports = {
   impactPeriodRows,
   impactPerformance,
   impactRiskBins,
-  impactThresholdDelta
+  impactThresholdDelta,
+  impactSeasonHoldouts
 };
