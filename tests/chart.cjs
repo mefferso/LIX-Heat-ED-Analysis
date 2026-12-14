@@ -36,6 +36,10 @@ assert.deepEqual([...outcome.data.datasets[0].data],[.4,null,0]);
 assert.equal(outcome.data.datasets.length,1);
 const wx=exposure.data.datasets.filter(d=>d.yAxisID==='yWeather');
 assert.equal(wx.length,1);
+// The bar chart's default zero baseline belongs only to headline coverage.
+assert.equal(exposure.options.scales.yCoverage.min,0);
+assert.equal(exposure.options.scales.yCoverage.max,100);
+assert.equal(exposure.options.scales.yWeather.beginAtZero,false);
 assert.equal(wx[0].data[0],61000/600);
 assert.equal(wx[0].data[1],null);
 assert.ok(wx[0].sources[0].includes('KBTR (fallback)'));
