@@ -81,9 +81,11 @@ def merge_data():
     if "health_population_2020" not in df.columns:
         df["health_population_2020"] = df["ldh_region"].map(configured_population)
     else:
-        df["health_population_2020"] = pd.to_numeric(df["health_population_2020"], errors="coerce")
-        missing_pop = df["health_population_2020"].isna() | (df["health_population_2020"] <= 0)
-        df.loc[missing_pop, "health_population_2020"] = df.loc[missing_pop, "ldh_region"].map(configured_population)
+        population = pd.to_numeric(df["health_population_2020"], errors="coerce")
+        fallback = df["ldh_region"].map(configured_population)
+        # Whole-column replacement avoids Pandas rejecting an empty masked write
+        # into an integer column when every published population is already valid.
+        df["health_population_2020"] = population.where(population.gt(0), fallback)
 
     df["ed_visits"] = pd.to_numeric(df["ed_visits"], errors="coerce")
     if "ed_visits_per_100k" not in df.columns:

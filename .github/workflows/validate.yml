@@ -25,6 +25,7 @@ on:
       - "data/weather*.csv"
       - "data/wbgt_region_daily.csv"
       - "data/advanced_analysis.json"
+      - ".github/workflows/*.yml"
 
 jobs:
   validate:
@@ -37,12 +38,16 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install adjusted-analysis dependencies
+        run: python -m pip install numpy pandas statsmodels patsy
+
       - name: Validate Python syntax
         run: python -m py_compile scripts/update_data.py scripts/update_weather.py scripts/update_wbgt.py scripts/build_advanced_analysis.py
 
       - name: Verify weather calculations and chart integration
         run: |
           python -m unittest discover -s tests
+          OPENBLAS_NUM_THREADS=1 python scripts/build_advanced_analysis.py
           node tests/chart.cjs
           node tests/correlation.cjs
           node tests/health-impact.cjs
