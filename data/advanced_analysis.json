@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-21T16:09:43.791758+00:00",
+  "generated_at": "2026-12-14T06:51:28.737053+00:00",
   "status": "ok",
   "method": "Region-day count models with log(population) offset; cubic B-spline exposure; adjusted for year, month, day-of-week, and region for combined models. Discrete negative binomial preferred; Poisson fallback if fitting fails.",
   "groups": {
@@ -57,13 +57,13 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 3244,
-          "aic": 11227.095322751258,
+          "aic": 11226.253477034727,
           "p50": 86.76,
           "p90": 92.947,
-          "rate_ratio_p90_vs_p50": 2.016734331843232,
+          "rate_ratio_p90_vs_p50": 2.017821238320992,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 235.70009127577214
+          "delta_aic": 234.85824555924046
         },
         "morning_low_f": {
           "status": "ok",
@@ -327,13 +327,13 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 810,
-          "aic": 3166.9772839302086,
+          "aic": 3166.4628361993837,
           "p50": 86.25,
           "p90": 92.40100000000001,
-          "rate_ratio_p90_vs_p50": 2.1551418365391504,
+          "rate_ratio_p90_vs_p50": 2.1576080899367374,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 190.6296200021393
+          "delta_aic": 190.11517227131435
         },
         "morning_low_f": {
           "status": "ok",
@@ -597,13 +597,13 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 810,
-          "aic": 2415.384274844108,
+          "aic": 2415.4101704303575,
           "p50": 87.08500000000001,
           "p90": 93.092,
-          "rate_ratio_p90_vs_p50": 1.9487127613997,
+          "rate_ratio_p90_vs_p50": 1.9483996537315769,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 38.518807554083196
+          "delta_aic": 38.544703140332786
         },
         "morning_low_f": {
           "status": "ok",
@@ -867,13 +867,13 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 810,
-          "aic": 2649.4431286631107,
+          "aic": 2649.4424880362612,
           "p50": 86.6,
           "p90": 92.41199999999999,
-          "rate_ratio_p90_vs_p50": 1.74341959216839,
+          "rate_ratio_p90_vs_p50": 1.7430902437886666,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 59.09322672992539
+          "delta_aic": 59.09258610307597
         },
         "morning_low_f": {
           "status": "ok",
@@ -1125,13 +1125,13 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 810,
-          "aic": 3048.151407582197,
+          "aic": 3047.7872564840445,
           "p50": 87.47,
           "p90": 93.311,
-          "rate_ratio_p90_vs_p50": 2.037093796322172,
+          "rate_ratio_p90_vs_p50": 2.0391421084124715,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 79.30648166281344
+          "delta_aic": 78.942330564661
         },
         "morning_low_f": {
           "status": "ok",
