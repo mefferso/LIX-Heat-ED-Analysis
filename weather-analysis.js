@@ -320,15 +320,16 @@ function renderAdjustedModels() {
     const tr=document.createElement("tr"), td=document.createElement("td");
     td.colSpan=6;td.textContent="Adjusted model output is waiting for the next automated data build.";tr.appendChild(td);body.appendChild(tr);return;
   }
+  const comparable=state.advanced?.comparison_version===2;
   const rows=Object.entries(group).filter(([,v])=>v.status==="ok")
-    .sort((a,b)=>(a[1].delta_aic??Infinity)-(b[1].delta_aic??Infinity));
+    .sort((a,b)=>comparable?(a[1].delta_aic??Infinity)-(b[1].delta_aic??Infinity):0);
   for(const [key,v] of rows){
     const tr=document.createElement("tr");
     const range=`${v.p50?.toFixed(1)??"—"} → ${v.p90?.toFixed(1)??"—"} ${v.unit||""}`;
     const rr=v.rate_ratio_p90_vs_p50==null?"—":v.rate_ratio_p90_vs_p50.toFixed(2)+"×";
     [v.label||key,v.model==="negative_binomial"?"NegBin":"Poisson",String(v.n),
-      v.delta_aic==null?"—":v.delta_aic.toFixed(1),range,rr].forEach((x,i)=>{
-        const td=document.createElement("td");td.textContent=x;if(i===3&&v.delta_aic===0)td.className="best-correlation";tr.appendChild(td);
+      !comparable||v.delta_aic==null?"—":v.delta_aic.toFixed(1),range,rr].forEach((x,i)=>{
+        const td=document.createElement("td");td.textContent=x;if(i===3&&comparable&&v.delta_aic===0)td.className="best-correlation";tr.appendChild(td);
       });
     body.appendChild(tr);
   }
@@ -340,6 +341,7 @@ function renderWeatherCorrelations() {
   const container = $("weatherScatterGroups");
   container.replaceChildren();
   $("weatherCorrelationTable").replaceChildren();
+  if ($("explorePanel")?.open === false) return;
   if (state.weatherStatus !== "loaded") {
     $("correlationScope").textContent = state.weatherStatus === "loading" ?
       "Loading regional weather for the comparisons…" : "Regional weather data unavailable; correlations cannot be calculated.";
@@ -353,6 +355,18 @@ function renderWeatherCorrelations() {
     {name:"Combined LDH regions",regions:regionIds},
     ...regionIds.map(id=>({name:state.geography.regions[id].short_name,regions:[id]}))
   ]:[{name:state.geography.regions[selected.regions[0]].short_name,regions:selected.regions}];
+  const areaChoice=$("scatterArea");
+  const previous=areaChoice.value;
+  areaChoice.replaceChildren();
+  for (const [i, group] of groups.entries()) {
+    const option=document.createElement("option");
+    option.value=group.regions.join(",");
+    option.textContent=group.name;
+    areaChoice.appendChild(option);
+  }
+  const key=groups.some(g=>g.regions.join(",")===previous)?previous:groups[0].regions.join(",");
+  areaChoice.value=key;
+  const metricChoice=$("scatterMetric").value || "peak_heat_index_f";
   const lag=Number($("weatherLag").value);
   const responseKey=$("weatherResponseScale")?.value==="rate"?"yRate":"y";
   const responseLabel=responseKey==="yRate"?"ED visits / 100k":"ED visits";
@@ -377,15 +391,25 @@ function renderWeatherCorrelations() {
     values.forEach((value,i)=>{const td=document.createElement("td");td.textContent=value;if(i>=2&&i<2+stats.length&&best[i-2])td.className="best-correlation";tr.appendChild(td);});
     $("weatherCorrelationTable").appendChild(tr);
 
+    if (group.regions.join(",")!==key) continue;
     const section=document.createElement("section");section.className="scatter-group";
     const heading=document.createElement("h3");heading.textContent=group.name;
     const note=document.createElement("p");note.className="correlation-note";
     const fallbackN=pairs.filter(p=>p.fallbackUsed).length;
-    note.textContent=`${pairs.length} common paired days; ${Math.max(0,eligible-pairs.length)} excluded for incomplete core weather/WBGT. ${fallbackN} paired day${fallbackN===1?"":"s"} used at least one configured airport fallback.`;
+    const sourceCounts=new Map();
+    for (const p of pairs) {
+      for (const source of p.weatherSources.split(" · ").filter(v=>v.startsWith("3:"))) {
+        const station=source.slice(2);
+        sourceCounts.set(station,(sourceCounts.get(station)||0)+1);
+      }
+    }
+    const south=group.regions.includes("3") ? " South Central ED totals include St. Mary Parish; LIX weather and headline coverage do not. South Central airport sources by paired day: "+([...sourceCounts].map(([name,n])=>name+" ("+n+")").join(", ")||"none")+"." : "";
+    note.textContent=`${pairs.length} common paired days; ${Math.max(0,eligible-pairs.length)} excluded for incomplete core weather/WBGT. ${fallbackN} paired day${fallbackN===1?"":"s"} used at least one configured airport fallback.`+south;
     const grid=document.createElement("div");grid.className="scatter-grid";
     section.append(heading,note,grid);container.appendChild(section);
 
     CORE_CORRELATION_METRICS.forEach((metric,i)=>{
+      if (metric.key!==metricChoice) return;
       const card=document.createElement("article");card.className="scatter-card";
       const title=document.createElement("h4");title.textContent=metric.label;
       const stat=stats[i], detail=document.createElement("p");detail.className="scatter-stats";
@@ -412,8 +436,8 @@ function renderWeatherCorrelations() {
       }
       const yMax=Math.max(1,...pairs.map(p=>p[responseKey]))*1.08;
       if(metric.key==="peak_heat_index_f"){
-        datasets.push({type:"line",label:"108°F advisory criterion",data:[{x:108,y:0},{x:108,y:yMax}],borderColor:"#c57b16",borderDash:[6,4],borderWidth:1.5,pointRadius:0,order:0});
-        datasets.push({type:"line",label:"113°F warning criterion",data:[{x:113,y:0},{x:113,y:yMax}],borderColor:"#c23b3b",borderDash:[6,4],borderWidth:1.5,pointRadius:0,order:0});
+        datasets.push({type:"line",label:"108°F · advisory HI reference",data:[{x:108,y:0},{x:108,y:yMax}],borderColor:"#c57b16",borderDash:[6,4],borderWidth:1.5,pointRadius:0,order:0});
+        datasets.push({type:"line",label:"113°F · warning HI reference",data:[{x:113,y:0},{x:113,y:yMax}],borderColor:"#c23b3b",borderDash:[6,4],borderWidth:1.5,pointRadius:0,order:0});
       }
       scatterCharts.push(new Chart(canvas.getContext("2d"),{type:"scatter",data:{datasets},options:{
         responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:"nearest",intersect:true},
@@ -430,7 +454,7 @@ function renderWeatherCorrelations() {
     });
   }
   if(firstPairs) renderThresholdCards(firstPairs,responseKey,responseLabel);
-  if(groups[0]) renderExtendedMetrics(groups[0],opts,responseKey);
+  if(groups[0]) renderExtendedMetrics(groups.find(g=>g.regions.join(",")===key)||groups[0],opts,responseKey);
   renderAdjustedModels();
 }
 

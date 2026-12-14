@@ -7,10 +7,12 @@ const state = {
   weatherRegion: new Map(),
   weatherStatus: "loading",
   advanced: null,
-  chart: null
+  chart: null, exposureChart: null,
+  coverage: {}
 };
 
 const $ = (id) => document.getElementById(id);
+if (typeof Chart !== "undefined" && Chart.defaults?.font) Chart.defaults.font.family = "system-ui, sans-serif";
 
 function parseCSV(text) {
   const rows = [];
@@ -358,10 +360,9 @@ function lagStats(series) {
 function renderMetrics(series) {
   const area=selectedArea();
   if (area.type === "parish") {
-    ["meanNone","meanAdvisory","meanWarning","corrSame","bestLag"].forEach((id)=>$(id).textContent="—");
+    ["meanNone","meanAdvisory","meanWarning"].forEach((id)=>$(id).textContent="—");
     $("advisoryDelta").textContent="region-level LDH only";
     $("warningDelta").textContent="region-level LDH only";
-    $("bestLagDetail").textContent="choose an LDH region or LIX LA";
     return;
   }
 
@@ -380,17 +381,7 @@ function renderMetrics(series) {
     ? (warn>=0?"+":"")+warn.toFixed(0)+"% vs. no headline"
     : "ED visits / day";
 
-  const lags=lagStats(series);
-  $("corrSame").textContent=fmt(lags[0]?.r,2);
-  const best=lags.filter((x)=>Number.isFinite(x.r))
-    .sort((a,b)=>Math.abs(b.r)-Math.abs(a.r))[0];
 
-  $("bestLag").textContent=best
-    ? best.lag===0 ? "Same day" : "+"+best.lag+" day"+(best.lag>1?"s":"")
-    : "—";
-  $("bestLagDetail").textContent=best
-    ? "r = "+best.r.toFixed(2)+" • "+best.n+" paired days"
-    : "0–3 days tested";
 }
 
 function renderTables(series) {
@@ -436,15 +427,17 @@ const WEATHER_METRICS = [
   {id:"weatherAverage", key:"average_f", label:"Average", color:"#6646ab"},
   {id:"weatherHeatIndex", key:"peak_heat_index_f", label:"Peak HI", color:"#bf226f"}
 ];
-const STATION_DASHES = {KBTR:[], KASD:[7,3], KMSY:[2,3], KNEW:[10,3,2,3], KHUM:[12,5]};
+
 
 async function loadWeather() {
   try {
-    const [stationText, regionText, wbgtText, advanced] = await Promise.all([
+    const [stationText, regionText, wbgtText, advanced, weatherMeta, wbgtMeta] = await Promise.all([
       fetchText("data/weather_daily.csv"),
       fetchText("data/weather_region_daily.csv"),
       fetchText("data/wbgt_region_daily.csv").catch(()=>""), 
-      fetchJSON("data/advanced_analysis.json").catch(()=>null)
+      fetchJSON("data/advanced_analysis.json").catch(()=>null),
+      fetchJSON("data/weather_meta.json").catch(()=>null),
+      fetchJSON("data/wbgt_meta.json").catch(()=>null)
     ]);
     const rows = parseCSV(stationText);
     const regionRows = parseCSV(regionText);
@@ -479,6 +472,8 @@ async function loadWeather() {
       state.weatherRegion.set(row.date+"|"+row.ldh_region,day);
     }
     state.advanced = advanced;
+    state.coverage.weather = weatherMeta?.period_end ?? null;
+    state.coverage.wbgt = wbgtMeta?.period_end ?? null;
     state.weatherStatus = "loaded";
   } catch (error) {
     console.error(error);
@@ -488,140 +483,58 @@ async function loadWeather() {
 }
 
 function buildWeatherDatasets(series) {
-  const stations = selectedArea().regions.flatMap((id)=>state.geography.regions[id].weather_stations || []);
-  const metrics = WEATHER_METRICS.filter((m)=>$(m.id).checked);
-  $("weatherLegend").replaceChildren();
-  const datasets = [];
-  for (const metric of metrics) {
-    for (const station of stations) {
-      const data = series.map((d)=>state.weather.get(d.date+"|"+station)?.[metric.key] ?? null);
-      if (!data.some(Number.isFinite)) continue;
-      const label = station+" · "+metric.label;
-      datasets.push({type:"line", label, station, weatherKey:metric.key, data,
-        yAxisID:"yWeather", borderColor:metric.color, backgroundColor:metric.color,
-        borderDash:STATION_DASHES[station], borderWidth:1.8, pointRadius:0,
-        pointHoverRadius:4, tension:0, spanGaps:false, order:-1});
-      const entry = document.createElement("span");
-      const swatch = document.createElement("i");
-      swatch.style.borderTopColor = metric.color;
-      swatch.style.borderTopStyle = STATION_DASHES[station].length ? "dashed" : "solid";
-      entry.append(swatch,document.createTextNode(label));
-      $("weatherLegend").appendChild(entry);
-    }
-  }
-  return datasets;
+  const area = selectedArea();
+  const key = $("timelineMetric").value;
+  const metric = [...WEATHER_METRICS,{key:"regional_wbgt_max_f",label:"Outdoor WBGT",color:"#2c7267"}].find(m=>m.key===key);
+  if (!metric || !area.regions.length) return [];
+  const points = series.map(d=>{
+    const rows = area.regions.map(id=>state.weatherRegion.get(d.date+"|"+id));
+    if (!rows.every(r=>Number.isFinite(r?.[key]) && r.population_2020 > 0)) return null;
+    const pop = rows.reduce((sum,r)=>sum+r.population_2020,0);
+    return {value:rows.reduce((sum,r)=>sum+r[key]*r.population_2020,0)/pop,
+      sources:key==="regional_wbgt_max_f"?"ERA5 / ERA5-Land WBGT":rows.map(r=>r.weather_sources+(String(r.fallback_used)==="1"?" (fallback)":"")).join(" · ")};
+  });
+  if (!points.some(Boolean)) return [];
+  return [{type:"line",label:metric.label+" (°F)",data:points.map(p=>p?.value??null),
+    sources:points.map(p=>p?.sources??""),yAxisID:"yWeather",borderColor:metric.color,
+    backgroundColor:metric.color,borderWidth:2,pointRadius:0,pointHoverRadius:4,spanGaps:false,order:0}];
 }
 
 function renderChart(series) {
-  const ctx=$("timelineChart").getContext("2d");
-  const hasEd=series.some((d)=>d.edKnown);
-  const weatherDatasets = buildWeatherDatasets(series);
+  const labels=series.map(d=>d.date);
+  const weather=buildWeatherDatasets(series);
+  const base={maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false}};
+  const title=(text)=>({display:true,text});
+  const matchingAxis={offset:true,grid:{display:false},ticks:{maxTicksLimit:12,autoSkip:true,maxRotation:0,
+    callback(value) { return this.getLabelForValue(value).slice(5); }}};
+  // Equal gutters keep category centers aligned even when left/right tick labels differ.
+  const aligned=(s)=>{s.width=65;};
   if (state.chart) state.chart.destroy();
-
-  state.chart=new Chart(ctx,{
-    type:"bar",
-    data:{
-      labels:series.map((d)=>d.date),
-      datasets:[
-        ...weatherDatasets,
-        {
-          type:"line",
-          label:"Heat-related ED visits",
-          data:series.map((d)=>d.edKnown?d.edVisits:null),
-          yAxisID:"yEd",
-          borderColor:"#236fa1",
-          backgroundColor:"#236fa1",
-          borderWidth:2.2,
-          pointRadius:series.length>160?0:1.5,
-          pointHoverRadius:4,
-          tension:0.12,
-          spanGaps:false,
-          order:0
-        },
-        {
-          label:"Heat Advisory coverage",
-          data:series.map((d)=>d.advisoryPct),
-          yAxisID:"yCoverage",
-          backgroundColor:"rgba(233, 162, 59, 0.62)",
-          borderWidth:0,
-          stack:"headline",
-          order:2
-        },
-        {
-          label:"Heat Warning coverage",
-          data:series.map((d)=>d.warningPct),
-          yAxisID:"yCoverage",
-          backgroundColor:"rgba(217, 74, 74, 0.67)",
-          borderWidth:0,
-          stack:"headline",
-          order:1
-        }
-      ]
-    },
-    options:{
-      maintainAspectRatio:false,
-      animation:false,
-      interaction:{mode:"index",intersect:false},
-      scales:{
-        x:{
-          stacked:true,
-          grid:{display:false},
-          ticks:{maxTicksLimit:14,autoSkip:true,maxRotation:0,
-            callback(value) { return this.getLabelForValue(value).slice(5); }}
-        },
-        yEd:{
-          type:"linear",
-          position:"left",
-          beginAtZero:true,
-          display:hasEd,
-          title:{display:hasEd,text:"Heat-related ED visits"},
-          grid:{color:"rgba(80,100,120,.11)"}
-        },
-        yWeather:{
-          type:"linear",
-          position:"right",
-          display:weatherDatasets.length > 0,
-          title:{display:true,text:"Temperature / heat index (°F)"},
-          grid:{drawOnChartArea:false},
-          ticks:{callback:(v)=>v+"°"}
-        },
-        yCoverage:{
-          type:"linear",
-          position:"right",
-          stacked:true,
-          beginAtZero:true,
-          min:0,max:100,
-          title:{display:true,text:"LIX parish headline coverage (%)"},
-          grid:{drawOnChartArea:!hasEd},
-          ticks:{callback:(v)=>v+"%"}
-        }
-      },
-      plugins:{
-        legend:{display:false},
-        tooltip:{
-          callbacks:{
-            label(context) {
-              const value = context.parsed.y;
-              const dataset = context.dataset;
-              if (dataset.yAxisID === "yWeather") {
-                const day = state.weather.get(series[context.dataIndex].date + "|" + dataset.station);
-                const hours = dataset.weatherKey === "peak_heat_index_f" ? day.heat_index_hours : day.temperature_hours;
-                return dataset.label + ": " + value.toFixed(1) + " °F (" + hours + "/" + day.expected_hours + " hours)";
-              }
-              return dataset.label + ": " + value + (dataset.yAxisID === "yCoverage" ? "%" : "");
-            },
-            afterBody(items) {
-              const d=series[items[0]?.dataIndex];
-              if (!d) return "";
-              return [
-                "Headline severity score: "+d.severity.toFixed(2),
-                "Mean headline hours/parish: "+d.meanHazardHours.toFixed(1)
-              ];
-            }
-          }
-        }
-      }
-    }
+  if (state.exposureChart) state.exposureChart.destroy();
+  state.chart=new Chart($("timelineChart").getContext("2d"),{
+    type:"line",data:{labels,datasets:[{label:"ED visits / 100k",
+      data:series.map(d=>d.edKnown?d.edRate:null),borderColor:"#236fa1",backgroundColor:"#236fa1",
+      borderWidth:2,pointRadius:series.length>160?0:1.5,pointHoverRadius:4,spanGaps:false}]},
+    options:{...base,scales:{x:{...matchingAxis,ticks:{...matchingAxis.ticks,display:false}},
+      y:{beginAtZero:true,title:title("Visits / 100k"),afterFit:aligned},
+      rightGutter:{type:"linear",position:"right",ticks:{display:false},grid:{display:false},border:{display:false},afterFit:aligned}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{
+        afterBody:items=>{const d=series[items[0]?.dataIndex];return d?.edKnown?d.edVisits+" reported visits":"";}
+      }}}}
+  });
+  state.exposureChart=new Chart($("exposureChart").getContext("2d"),{
+    type:"bar",data:{labels,datasets:[...weather,
+      {label:"Advisory coverage",data:series.map(d=>d.advisoryPct),yAxisID:"yCoverage",stack:"headlines",backgroundColor:"rgba(233,162,59,.62)",order:2},
+      {label:"Warning coverage",data:series.map(d=>d.warningPct),yAxisID:"yCoverage",stack:"headlines",backgroundColor:"rgba(217,74,74,.67)",order:1}]},
+    options:{...base,scales:{x:{...matchingAxis,stacked:true},
+      yCoverage:{type:"linear",stacked:true,position:"left",min:0,max:100,title:title("Parish coverage (%)"),afterFit:aligned},
+      yWeather:{type:"linear",position:"right",title:{display:weather.length>0,text:"°F"},ticks:{display:weather.length>0},
+        border:{display:weather.length>0},grid:{drawOnChartArea:false},afterFit:aligned}},
+      plugins:{legend:{display:false},tooltip:{callbacks:{
+        label(c) {return c.dataset.yAxisID==="yWeather"
+          ? c.dataset.label+": "+c.parsed.y.toFixed(1)+" · "+c.dataset.sources[c.dataIndex]
+          : c.dataset.label+": "+c.parsed.y.toFixed(0)+"%";}
+      }}}}
   });
 }
 
@@ -630,7 +543,7 @@ function renderScope() {
   if (area.type === "parish") {
     $("scopeNote").textContent="IEM headlines are exact for this parish. LDH does not expose the daily ED series at parish resolution, so health metrics are hidden.";
   } else {
-    $("scopeNote").textContent="LDH daily ED visits are region-level and matched to LIX Louisiana heat headlines. Mississippi is excluded.";
+    $("scopeNote").textContent="LDH daily ED visits are region-level and matched to LIX Louisiana heat headlines. Mississippi is excluded."+(area.regions.includes("3")?" South Central ED counts include St. Mary Parish; weather and headlines do not.":"");
   }
 }
 
@@ -643,6 +556,7 @@ function renderAll() {
   $("timelineHeading").textContent="DAILY TIMELINE · "+yearLabel;
   $("timelineTitle").textContent=label+" · "+yearLabel;
   renderScope();
+  $("dataCoverage").textContent="Published through: LDH ED "+(state.coverage.ed??"unavailable")+" · Airport weather "+(state.coverage.weather??"unavailable")+" · WBGT "+(state.coverage.wbgt??"unavailable")+" (reanalysis lag).";
   renderMetrics(series);
   renderTables(series);
   renderChart(series);
@@ -663,6 +577,7 @@ async function boot() {
     state.hazards=parseCSV(hazardText);
     state.analysis=parseCSV(analysisText).filter((r)=>r.date && r.ldh_region);
     state.summary=summary;
+    state.coverage.ed=state.analysis.map(r=>r.date).sort().at(-1)??null;
 
     buildAreaOptions();
     buildSeasonOptions();
@@ -670,7 +585,9 @@ async function boot() {
     renderAll();
 
     loadWeather();
-    for (const metric of WEATHER_METRICS) $(metric.id).addEventListener("change",renderAll);
+    $("timelineMetric").addEventListener("change",()=>renderChart(dailySeries()));
+    $("explorePanel").addEventListener("toggle",renderWeatherCorrelations);
+    for (const id of ["scatterArea","scatterMetric"]) $(id).addEventListener("change",renderWeatherCorrelations);
     $("weatherLag").addEventListener("change",renderWeatherCorrelations);
     $("weatherResponseScale").addEventListener("change",renderWeatherCorrelations);
     $("adjustedPeriod").addEventListener("change",renderWeatherCorrelations);

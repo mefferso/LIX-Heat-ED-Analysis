@@ -133,7 +133,7 @@ select, input[type="date"] {
 
 .metric-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   margin: 16px 0;
 }
@@ -391,4 +391,21 @@ footer p { margin: 0; }
   .threshold-grid { grid-template-columns:1fr; }
   .adjusted-heading { align-items:flex-start; }
   .compact-control { width:100%; max-width:none; }
+}
+
+/* Retrospective dashboard: outcome and exposure share the same date axis. */
+.coverage-note {font-size:.88rem; color:#364655; margin:0 0 .85rem;}
+.outcome-chart,.exposure-chart,.impact-tradeoff {position:relative;min-width:0;height:240px;}
+.exposure-chart {height:205px;}
+.timeline-control {display:block;margin:.5rem 0;width:max-content;max-width:100%;}
+.correlation-panel > summary {cursor:pointer;font-weight:700;padding:.25rem 0;}
+.correlation-panel[open] > summary {margin-bottom:1rem;}
+.correlation-panel .scatter-grid {grid-template-columns:minmax(0,1fr);}
+@media(max-width:600px) {
+  .outcome-chart,.impact-tradeoff {height:205px;}
+  .exposure-chart {height:190px;}
+}
+.comparison-panel,.impact-panel {padding:22px;margin-top:16px;}
+@media(max-width:600px) {
+  .comparison-panel,.impact-panel {padding:14px;}
 }

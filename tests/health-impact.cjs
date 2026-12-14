@@ -69,3 +69,21 @@ assert.equal(bins.find(b=>b.lo===108).probability,1);
 assert.equal(bins.find(b=>b.lo===104).probability,0);
 
 console.log('Health-impact tests passed: percentile, season filters, threshold performance, RR interval, deltas, and HI bins.');
+
+const {impactSeasonHoldouts} = require('../health-impact.js');
+const holdoutInput = [
+  {date:'2023-06-01', peak_heat_index_f:106, yRate:6},
+  {date:'2023-08-01', peak_heat_index_f:110, yRate:8},
+  {date:'2024-06-01', peak_heat_index_f:106, yRate:2},
+  {date:'2024-08-01', peak_heat_index_f:110, yRate:4}
+];
+const folds = impactSeasonHoldouts(holdoutInput, .5, 'early', 106);
+assert.deepEqual(folds.map(f=>[f.year,f.trainingN,f.cutoff,f.n,f.days,f.events]), [
+  ['2023',2,3,1,1,1], ['2024',2,7,1,1,0]
+]);
+assert.ok(folds.every(f=>f.interval===null)); // Sparse, not falsely precise.
+assert.equal(impactSeasonHoldouts(holdoutInput, .5, 'early', 110)[0].direction, 'higher');
+assert.deepEqual(impactSeasonHoldouts(holdoutInput.slice(0,2), .5, 'all', 106), []);
+
+const maxOnBoundary = Array.from({length:8},(_,i)=>({date:'2026-07-01',peak_heat_index_f:108,yRate:i}));
+assert.equal(impactRiskBins(maxOnBoundary,3).find(b=>b.lo===108)?.n,8);
