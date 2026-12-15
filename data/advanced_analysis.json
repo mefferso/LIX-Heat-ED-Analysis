@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T07:52:53.813432+00:00",
+  "generated_at": "2026-12-15T08:55:12.143482+00:00",
   "status": "ok",
   "comparison_version": 2,
   "method": "Region-day count models with log(population) offset; cubic B-spline exposure; adjusted for year, month, day-of-week, and region for combined models. One complete core exposure cohort with a shared 1st\u201399th percentile tail screen per group and period. Discrete negative binomial preferred; Poisson fallback if fitting fails. \u0394AIC only within identical rows and likelihood family.",
