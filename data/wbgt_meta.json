@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T05:13:54.618735+00:00",
+  "generated_at": "2026-12-16T20:29:07.819627+00:00",
   "source": "https://archive-api.open-meteo.com/v1/archive",
   "method": "Liljegren outdoor WBGT via ECMWF thermofeel; regional value is mean of configured parish-point daily maxima.",
   "models": [
