@@ -5747,3 +5747,7 @@ date,ldh_region,regional_wbgt_max_f,wbgt_points,wbgt_expected_points,source_mode
 2026-12-12,2,63.20,7,7,era5
 2026-12-12,3,66.00,6,6,era5
 2026-12-12,9,64.28,5,5,era5
+2026-12-13,1,67.74,4,4,era5
+2026-12-13,2,66.90,7,7,era5
+2026-12-13,3,69.73,6,6,era5
+2026-12-13,9,67.53,5,5,era5
