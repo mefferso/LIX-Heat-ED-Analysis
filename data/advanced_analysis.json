@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T18:12:18.705971+00:00",
+  "generated_at": "2026-12-24T17:55:35.110468+00:00",
   "status": "ok",
   "comparison_version": 2,
   "method": "Region-day count models with log(population) offset; cubic B-spline exposure; adjusted for year, month, day-of-week, and region for combined models. One complete core exposure cohort with a shared 1st\u201399th percentile tail screen per group and period. Discrete negative binomial preferred; Poisson fallback if fitting fails. \u0394AIC only within identical rows and likelihood family.",
@@ -10,10 +10,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 3117,
-          "aic": 10472.072079837511,
+          "aic": 10472.072079837508,
           "p50": 89.0,
           "p90": 95.0,
-          "rate_ratio_p90_vs_p50": 2.3784606557240777,
+          "rate_ratio_p90_vs_p50": 2.3784606557234778,
           "label": "High temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -22,10 +22,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 3117,
-          "aic": 10996.858405071034,
+          "aic": 10996.85840507103,
           "p50": 73.4,
           "p90": 79.0,
-          "rate_ratio_p90_vs_p50": 1.591916802678541,
+          "rate_ratio_p90_vs_p50": 1.5919168026785522,
           "label": "Low temperature",
           "unit": "\u00b0F",
           "delta_aic": 524.7863252335228
@@ -34,10 +34,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 3117,
-          "aic": 10562.1094203459,
+          "aic": 10562.109420345896,
           "p50": 80.3,
           "p90": 85.7,
-          "rate_ratio_p90_vs_p50": 2.288882794317629,
+          "rate_ratio_p90_vs_p50": 2.2888827943176575,
           "label": "Average temperature",
           "unit": "\u00b0F",
           "delta_aic": 90.0373405083883
@@ -49,31 +49,31 @@
           "aic": 10564.438520332289,
           "p50": 96.4,
           "p90": 107.24000000000001,
-          "rate_ratio_p90_vs_p50": 2.1769435463151727,
+          "rate_ratio_p90_vs_p50": 2.1769435463151923,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 92.36644049477763
+          "delta_aic": 92.36644049478127
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 3117,
-          "aic": 10691.760698712149,
+          "aic": 10691.760698712122,
           "p50": 86.71,
           "p90": 92.74,
-          "rate_ratio_p90_vs_p50": 1.915877788205412,
+          "rate_ratio_p90_vs_p50": 1.915877788205497,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 219.68861887463754
+          "delta_aic": 219.6886188746139
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 3117,
-          "aic": 11031.72335861262,
+          "aic": 11031.723358612617,
           "p50": 73.5,
           "p90": 79.5,
-          "rate_ratio_p90_vs_p50": 1.609507483984142,
+          "rate_ratio_p90_vs_p50": 1.6095074839841421,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
           "delta_aic": 559.651278775109
@@ -82,34 +82,34 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 3117,
-          "aic": 11032.49692312475,
+          "aic": 11032.496923124745,
           "p50": 0.0,
           "p90": 2.7000000000000455,
-          "rate_ratio_p90_vs_p50": 1.631985771693296,
+          "rate_ratio_p90_vs_p50": 1.6319857716963426,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
-          "delta_aic": 560.4248432872391
+          "delta_aic": 560.4248432872373
         },
         "hi_hours_108": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 3117,
-          "aic": 11135.775616410869,
+          "aic": 11135.775616410872,
           "p50": 0.0,
           "p90": 0.0,
           "rate_ratio_p90_vs_p50": 1.0,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 663.7035365733573
+          "delta_aic": 663.7035365733645
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 3112,
-          "aic": 10574.450019891992,
+          "aic": 10574.450019891994,
           "p50": 96.45,
           "p90": 107.0,
-          "rate_ratio_p90_vs_p50": 2.21542320066538,
+          "rate_ratio_p90_vs_p50": 2.2154232006710775,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F"
         },
@@ -117,10 +117,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 3108,
-          "aic": 10626.05291258603,
+          "aic": 10626.052912586034,
           "p50": 96.6,
           "p90": 106.9,
-          "rate_ratio_p90_vs_p50": 2.203173966882341,
+          "rate_ratio_p90_vs_p50": 2.2031739668844073,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F"
         },
@@ -128,13 +128,13 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 3117,
-          "aic": 11146.370244758005,
+          "aic": 11146.37024475801,
           "p50": 0.0,
           "p90": 0.0,
           "rate_ratio_p90_vs_p50": 1.0,
           "label": "Consecutive HI \u2265108\u00b0F days",
           "unit": "days",
-          "delta_aic": 674.298164920494
+          "delta_aic": 674.298164920503
         }
       },
       "jja": {
@@ -142,10 +142,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 1374,
-          "aic": 6202.701757557701,
+          "aic": 6202.701757557699,
           "p50": 92.0,
           "p90": 96.8,
-          "rate_ratio_p90_vs_p50": 2.016688508954815,
+          "rate_ratio_p90_vs_p50": 2.0166885089549615,
           "label": "High temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -154,73 +154,73 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 1374,
-          "aic": 6477.248765545714,
+          "aic": 6477.248765545712,
           "p50": 76.0,
           "p90": 81.0,
-          "rate_ratio_p90_vs_p50": 1.6310706992480088,
+          "rate_ratio_p90_vs_p50": 1.6310706992480117,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 274.5470079880133
+          "delta_aic": 274.5470079880124
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 1374,
-          "aic": 6222.402952070026,
+          "aic": 6222.40295207002,
           "p50": 83.6,
           "p90": 87.5,
-          "rate_ratio_p90_vs_p50": 1.856307190947678,
+          "rate_ratio_p90_vs_p50": 1.8563071909483937,
           "label": "Average temperature",
           "unit": "\u00b0F",
-          "delta_aic": 19.701194512324946
+          "delta_aic": 19.7011945123204
         },
         "peak_heat_index_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 1374,
-          "aic": 6285.444958898604,
+          "aic": 6285.444958898607,
           "p50": 102.8,
           "p90": 111.1,
-          "rate_ratio_p90_vs_p50": 1.8118112828734059,
+          "rate_ratio_p90_vs_p50": 1.811811282859753,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 82.7432013409034
+          "delta_aic": 82.74320134090794
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 1374,
-          "aic": 6360.341943051195,
+          "aic": 6360.341943051192,
           "p50": 90.43,
           "p90": 94.191,
-          "rate_ratio_p90_vs_p50": 1.2050865955981775,
+          "rate_ratio_p90_vs_p50": 1.205086595596814,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 157.64018549349385
+          "delta_aic": 157.64018549349294
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 1374,
-          "aic": 6509.244853478598,
+          "aic": 6509.244853478595,
           "p50": 77.0,
           "p90": 81.5,
-          "rate_ratio_p90_vs_p50": 1.6089581090161016,
+          "rate_ratio_p90_vs_p50": 1.6089581090161131,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 306.54309592089703
+          "delta_aic": 306.5430959208961
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 1374,
-          "aic": 6373.194261114652,
+          "aic": 6373.194261114655,
           "p50": 0.0,
           "p90": 7.0,
-          "rate_ratio_p90_vs_p50": 2.113399593029334,
+          "rate_ratio_p90_vs_p50": 2.1133995930283502,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
-          "delta_aic": 170.4925035569513
+          "delta_aic": 170.49250355695585
         },
         "hi_hours_108": {
           "status": "ok",
@@ -229,19 +229,19 @@
           "aic": 6475.290290642613,
           "p50": 0.0,
           "p90": 4.0,
-          "rate_ratio_p90_vs_p50": 1.9547305876092977,
+          "rate_ratio_p90_vs_p50": 1.9547305876092942,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 272.58853308491234
+          "delta_aic": 272.58853308491416
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 1373,
-          "aic": 6308.561686007864,
+          "aic": 6308.561686007867,
           "p50": 102.8,
           "p90": 110.8,
-          "rate_ratio_p90_vs_p50": 1.8484915823664283,
+          "rate_ratio_p90_vs_p50": 1.8484915823663268,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F"
         },
@@ -249,7 +249,7 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 1372,
-          "aic": 6343.677900430915,
+          "aic": 6343.67790043091,
           "p50": 102.8,
           "p90": 110.7,
           "rate_ratio_p90_vs_p50": 1.8008587125888933,
@@ -260,13 +260,13 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 1374,
-          "aic": 6497.026793733689,
+          "aic": 6497.026793733696,
           "p50": 0.0,
           "p90": 3.0,
-          "rate_ratio_p90_vs_p50": 1.929025634645259,
+          "rate_ratio_p90_vs_p50": 1.9290256346452663,
           "label": "Consecutive HI \u2265108\u00b0F days",
           "unit": "days",
-          "delta_aic": 294.3250361759883
+          "delta_aic": 294.3250361759965
         }
       }
     },
@@ -276,10 +276,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 2874.438571757593,
+          "aic": 2874.438571757588,
           "p50": 89.0,
           "p90": 94.0,
-          "rate_ratio_p90_vs_p50": 2.5559134014947715,
+          "rate_ratio_p90_vs_p50": 2.5559134014996387,
           "label": "High temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -291,118 +291,118 @@
           "aic": 3099.1018337999876,
           "p50": 76.5,
           "p90": 81.0,
-          "rate_ratio_p90_vs_p50": 1.8422695056815166,
+          "rate_ratio_p90_vs_p50": 1.8422695056800014,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 224.66326204239476
+          "delta_aic": 224.66326204239977
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 2923.405276961171,
+          "aic": 2923.40527696117,
           "p50": 82.2,
           "p90": 86.8,
-          "rate_ratio_p90_vs_p50": 2.651025064780696,
+          "rate_ratio_p90_vs_p50": 2.65102506478582,
           "label": "Average temperature",
           "unit": "\u00b0F",
-          "delta_aic": 48.96670520357793
+          "delta_aic": 48.96670520358202
         },
         "peak_heat_index_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 2944.561842731135,
+          "aic": 2944.561842731132,
           "p50": 97.2,
           "p90": 107.66,
-          "rate_ratio_p90_vs_p50": 2.598344316698602,
+          "rate_ratio_p90_vs_p50": 2.5983443166986433,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 70.12327097354228
+          "delta_aic": 70.1232709735441
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 3037.5835653983486,
+          "aic": 3037.5835653983477,
           "p50": 86.14,
           "p90": 92.246,
-          "rate_ratio_p90_vs_p50": 2.130363353999583,
+          "rate_ratio_p90_vs_p50": 2.1303633539996323,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 163.14499364075573
+          "delta_aic": 163.14499364075982
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 3115.1720976606093,
+          "aic": 3115.17209766061,
           "p50": 77.0,
           "p90": 81.5,
-          "rate_ratio_p90_vs_p50": 1.9101840594235553,
+          "rate_ratio_p90_vs_p50": 1.9101840594222048,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 240.73352590301647
+          "delta_aic": 240.73352590302193
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 3165.4257990472825,
+          "aic": 3165.425799047279,
           "p50": 0.0,
           "p90": 3.0,
           "rate_ratio_p90_vs_p50": 1.807959998246095,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
-          "delta_aic": 290.9872272896896
+          "delta_aic": 290.98722728969096
         },
         "hi_hours_108": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 3208.7520574376704,
+          "aic": 3208.7520574376676,
           "p50": 0.0,
           "p90": 0.5,
-          "rate_ratio_p90_vs_p50": 1.2031343647052914,
+          "rate_ratio_p90_vs_p50": 1.2031343646945454,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 334.3134856800775
+          "delta_aic": 334.3134856800798
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 2979.0540217002367,
+          "aic": 2979.0540217002335,
           "p50": 97.0,
           "p90": 107.7,
-          "rate_ratio_p90_vs_p50": 2.5147798308825267,
+          "rate_ratio_p90_vs_p50": 2.5147798308808826,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 104.61544994264386
+          "delta_aic": 104.61544994264568
         },
         "hi_3day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 2999.457363771103,
+          "aic": 2999.4573637711046,
           "p50": 97.1,
           "p90": 107.2,
-          "rate_ratio_p90_vs_p50": 2.423509631975249,
+          "rate_ratio_p90_vs_p50": 2.423509631974978,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 125.01879201350994
+          "delta_aic": 125.01879201351676
         },
         "consecutive_hi108_days": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 785,
-          "aic": 3211.436645625149,
+          "aic": 3211.4366456251473,
           "p50": 0.0,
           "p90": 0.0,
           "rate_ratio_p90_vs_p50": 1.0,
           "label": "Consecutive HI \u2265108\u00b0F days",
           "unit": "days",
-          "delta_aic": 336.9980738675563
+          "delta_aic": 336.99807386755947
         }
       },
       "jja": {
@@ -410,10 +410,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1661.7760480207623,
+          "aic": 1661.7760480207462,
           "p50": 92.5,
           "p90": 96.0,
-          "rate_ratio_p90_vs_p50": 1.6795677445431292,
+          "rate_ratio_p90_vs_p50": 1.6795677445431412,
           "label": "High temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -422,121 +422,121 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1785.695922931992,
+          "aic": 1785.6959229319923,
           "p50": 79.5,
           "p90": 82.5,
-          "rate_ratio_p90_vs_p50": 1.7132198757603567,
+          "rate_ratio_p90_vs_p50": 1.7132198757603598,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 123.91987491122973
+          "delta_aic": 123.9198749112461
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1686.4720875266291,
+          "aic": 1686.4720875266212,
           "p50": 85.2,
           "p90": 88.56,
-          "rate_ratio_p90_vs_p50": 1.9401767847050522,
+          "rate_ratio_p90_vs_p50": 1.9401767847051796,
           "label": "Average temperature",
           "unit": "\u00b0F",
-          "delta_aic": 24.696039505866793
+          "delta_aic": 24.696039505874978
         },
         "peak_heat_index_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1716.9767772296477,
+          "aic": 1716.976777229649,
           "p50": 104.0,
           "p90": 111.02000000000001,
-          "rate_ratio_p90_vs_p50": 1.597694092333835,
+          "rate_ratio_p90_vs_p50": 1.5976940923333385,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 55.20072920888538
+          "delta_aic": 55.200729208902885
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1775.5858308434072,
+          "aic": 1775.585830843405,
           "p50": 89.83,
           "p90": 93.8,
-          "rate_ratio_p90_vs_p50": 1.121751557793141,
+          "rate_ratio_p90_vs_p50": 1.121751557793149,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 113.80978282264482
+          "delta_aic": 113.80978282265869
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1799.5594265661782,
+          "aic": 1799.5594265661796,
           "p50": 80.0,
           "p90": 83.0,
-          "rate_ratio_p90_vs_p50": 1.7497572278285722,
+          "rate_ratio_p90_vs_p50": 1.749757227828538,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 137.78337854541587
+          "delta_aic": 137.78337854543338
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1763.9545376639494,
+          "aic": 1763.954537663949,
           "p50": 0.0,
           "p90": 7.5,
-          "rate_ratio_p90_vs_p50": 2.280438818176087,
+          "rate_ratio_p90_vs_p50": 2.280438818176111,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
-          "delta_aic": 102.17848964318705
+          "delta_aic": 102.17848964320274
         },
         "hi_hours_108": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1809.992331698713,
+          "aic": 1809.992331698715,
           "p50": 0.0,
           "p90": 3.5,
-          "rate_ratio_p90_vs_p50": 1.9722479014713268,
+          "rate_ratio_p90_vs_p50": 1.9722479014713374,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 148.21628367795074
+          "delta_aic": 148.2162836779687
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1743.9716479376025,
+          "aic": 1743.9716479375984,
           "p50": 104.0,
           "p90": 110.76,
-          "rate_ratio_p90_vs_p50": 1.7809692301151678,
+          "rate_ratio_p90_vs_p50": 1.7809692301154048,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 82.19559991684014
+          "delta_aic": 82.19559991685219
         },
         "hi_3day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1749.0941263138586,
+          "aic": 1749.0941263138618,
           "p50": 103.9,
           "p90": 110.5,
-          "rate_ratio_p90_vs_p50": 1.783287284430622,
+          "rate_ratio_p90_vs_p50": 1.7832872844306156,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 87.31807829309628
+          "delta_aic": 87.3180782931156
         },
         "consecutive_hi108_days": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 345,
-          "aic": 1813.266225263953,
+          "aic": 1813.2662252639504,
           "p50": 0.0,
           "p90": 3.0,
-          "rate_ratio_p90_vs_p50": 1.9723476484331857,
+          "rate_ratio_p90_vs_p50": 1.9723476484331994,
           "label": "Consecutive HI \u2265108\u00b0F days",
           "unit": "days",
-          "delta_aic": 151.4901772431906
+          "delta_aic": 151.49017724320424
         }
       }
     },
@@ -546,61 +546,61 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2286.0981878954235,
+          "aic": 2286.0981878954203,
           "p50": 91.0,
           "p90": 96.0,
-          "rate_ratio_p90_vs_p50": 1.9771071767001813,
+          "rate_ratio_p90_vs_p50": 1.9771071767001849,
           "label": "High temperature",
           "unit": "\u00b0F",
-          "delta_aic": 5.1462568940337405
+          "delta_aic": 5.146256894026465
         },
         "low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2367.067326249194,
+          "aic": 2367.0673262491973,
           "p50": 73.0,
           "p90": 78.0,
-          "rate_ratio_p90_vs_p50": 1.5141269768417613,
+          "rate_ratio_p90_vs_p50": 1.5141269768462584,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 86.11539524780437
+          "delta_aic": 86.11539524780346
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2287.1762886155475,
+          "aic": 2287.17628861555,
           "p50": 80.2,
           "p90": 85.8,
-          "rate_ratio_p90_vs_p50": 2.2642299072010266,
+          "rate_ratio_p90_vs_p50": 2.264229907205765,
           "label": "Average temperature",
           "unit": "\u00b0F",
-          "delta_aic": 6.224357614157725
+          "delta_aic": 6.224357614156361
         },
         "peak_heat_index_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2297.3359875539736,
+          "aic": 2297.3359875539727,
           "p50": 96.8,
           "p90": 107.2,
-          "rate_ratio_p90_vs_p50": 2.081813140263178,
+          "rate_ratio_p90_vs_p50": 2.081813140265574,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 16.384056552583843
+          "delta_aic": 16.38405655257884
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2318.535806656379,
+          "aic": 2318.5358066563813,
           "p50": 87.02,
           "p90": 93.002,
-          "rate_ratio_p90_vs_p50": 1.8851776052915992,
+          "rate_ratio_p90_vs_p50": 1.885177605291991,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 37.58387565498924
+          "delta_aic": 37.58387565498742
         },
         "morning_low_f": {
           "status": "ok",
@@ -609,43 +609,43 @@
           "aic": 2367.923350535206,
           "p50": 73.0,
           "p90": 79.0,
-          "rate_ratio_p90_vs_p50": 1.5493117376262278,
+          "rate_ratio_p90_vs_p50": 1.5493117375639442,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 86.97141953381606
+          "delta_aic": 86.97141953381197
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2364.666795762494,
+          "aic": 2364.6667957624923,
           "p50": 0.0,
           "p90": 3.0,
-          "rate_ratio_p90_vs_p50": 1.7138292837387918,
+          "rate_ratio_p90_vs_p50": 1.713829283706275,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
-          "delta_aic": 83.71486476110431
+          "delta_aic": 83.7148647610984
         },
         "hi_hours_108": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2393.364966466592,
+          "aic": 2393.3649664665904,
           "p50": 0.0,
           "p90": 0.0,
           "rate_ratio_p90_vs_p50": 1.0,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 112.41303546520203
+          "delta_aic": 112.41303546519657
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2280.9519310013898,
+          "aic": 2280.951931001394,
           "p50": 97.1,
           "p90": 106.82000000000001,
-          "rate_ratio_p90_vs_p50": 2.417032716330872,
+          "rate_ratio_p90_vs_p50": 2.417032716327652,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -654,25 +654,25 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2292.456066946371,
+          "aic": 2292.45606694637,
           "p50": 97.2,
           "p90": 106.8,
-          "rate_ratio_p90_vs_p50": 2.37376825879082,
+          "rate_ratio_p90_vs_p50": 2.373768258790858,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 11.504135944981044
+          "delta_aic": 11.504135944976042
         },
         "consecutive_hi108_days": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2398.3908027852126,
+          "aic": 2398.3908027852103,
           "p50": 0.0,
           "p90": 0.0,
           "rate_ratio_p90_vs_p50": 1.0,
           "label": "Consecutive HI \u2265108\u00b0F days",
           "unit": "days",
-          "delta_aic": 117.43887178382283
+          "delta_aic": 117.43887178381647
         }
       },
       "jja": {
@@ -680,34 +680,34 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1414.9234158303893,
+          "aic": 1414.9234158303857,
           "p50": 94.0,
           "p90": 98.0,
-          "rate_ratio_p90_vs_p50": 1.7385194987743045,
+          "rate_ratio_p90_vs_p50": 1.738519498772921,
           "label": "High temperature",
           "unit": "\u00b0F",
-          "delta_aic": 15.994545006421731
+          "delta_aic": 15.994545006416956
         },
         "low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1463.3333243127076,
+          "aic": 1463.3333243127063,
           "p50": 75.1,
           "p90": 80.0,
-          "rate_ratio_p90_vs_p50": 1.691315548504918,
+          "rate_ratio_p90_vs_p50": 1.6913155485050653,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 64.40445348874005
+          "delta_aic": 64.40445348873754
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1398.9288708239676,
+          "aic": 1398.9288708239687,
           "p50": 83.9,
           "p90": 87.9,
-          "rate_ratio_p90_vs_p50": 1.8526093023130525,
+          "rate_ratio_p90_vs_p50": 1.8526093023130459,
           "label": "Average temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -716,46 +716,46 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1437.6120435112045,
+          "aic": 1437.6120435111952,
           "p50": 103.3,
           "p90": 112.0,
-          "rate_ratio_p90_vs_p50": 1.9619807966518306,
+          "rate_ratio_p90_vs_p50": 1.9619807966516771,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 38.68317268723695
+          "delta_aic": 38.68317268722649
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1440.856521866615,
+          "aic": 1440.8565218666176,
           "p50": 90.665,
           "p90": 94.33500000000001,
-          "rate_ratio_p90_vs_p50": 1.183525312451063,
+          "rate_ratio_p90_vs_p50": 1.18352531245071,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 41.92765104264731
+          "delta_aic": 41.927651042648904
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1469.2672847563613,
+          "aic": 1469.2672847563622,
           "p50": 76.0,
           "p90": 81.0,
-          "rate_ratio_p90_vs_p50": 1.7078034582157557,
+          "rate_ratio_p90_vs_p50": 1.707803458215756,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 70.33841393239368
+          "delta_aic": 70.33841393239345
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1440.3254092725965,
+          "aic": 1440.3254092725977,
           "p50": 0.0,
           "p90": 7.0,
-          "rate_ratio_p90_vs_p50": 2.0136939795831723,
+          "rate_ratio_p90_vs_p50": 2.0136939795834725,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
           "delta_aic": 41.39653844862892
@@ -764,49 +764,49 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1463.052022405459,
+          "aic": 1463.0520224054587,
           "p50": 0.0,
           "p90": 5.0,
-          "rate_ratio_p90_vs_p50": 1.857591331100239,
+          "rate_ratio_p90_vs_p50": 1.8575913311002221,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 64.12315158149136
+          "delta_aic": 64.12315158148999
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1434.229267455281,
+          "aic": 1434.229267455278,
           "p50": 103.2,
           "p90": 111.2,
-          "rate_ratio_p90_vs_p50": 1.8438712280893106,
+          "rate_ratio_p90_vs_p50": 1.8438712280891139,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 35.30039663131333
+          "delta_aic": 35.30039663130924
         },
         "hi_3day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1442.1416215447414,
+          "aic": 1442.1416215447432,
           "p50": 103.45,
           "p90": 111.4,
-          "rate_ratio_p90_vs_p50": 1.741283885672927,
+          "rate_ratio_p90_vs_p50": 1.7412838856841952,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 43.21275072077378
+          "delta_aic": 43.212750720774466
         },
         "consecutive_hi108_days": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 346,
-          "aic": 1471.2993937289534,
+          "aic": 1471.299393728952,
           "p50": 0.0,
           "p90": 3.0,
-          "rate_ratio_p90_vs_p50": 1.7137749580196842,
+          "rate_ratio_p90_vs_p50": 1.7137749580438346,
           "label": "Consecutive HI \u2265108\u00b0F days",
           "unit": "days",
-          "delta_aic": 72.37052290498582
+          "delta_aic": 72.37052290498332
         }
       }
     },
@@ -816,34 +816,34 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 771,
-          "aic": 2454.7296670703845,
+          "aic": 2454.7296670703863,
           "p50": 87.8,
           "p90": 93.2,
-          "rate_ratio_p90_vs_p50": 1.8455964632070119,
+          "rate_ratio_p90_vs_p50": 1.8455964632070183,
           "label": "High temperature",
           "unit": "\u00b0F",
-          "delta_aic": 1.9578890995644542
+          "delta_aic": 1.9578890995680922
         },
         "low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 771,
-          "aic": 2543.808597202051,
+          "aic": 2543.808597202052,
           "p50": 73.4,
           "p90": 78.0,
-          "rate_ratio_p90_vs_p50": 1.3228909595850726,
+          "rate_ratio_p90_vs_p50": 1.3228909595850658,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 91.03681923123077
+          "delta_aic": 91.03681923123395
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 771,
-          "aic": 2452.77177797082,
+          "aic": 2452.771777970818,
           "p50": 79.7,
           "p90": 84.1,
-          "rate_ratio_p90_vs_p50": 1.7717500077844732,
+          "rate_ratio_p90_vs_p50": 1.771750007833177,
           "label": "Average temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -852,46 +852,46 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 771,
-          "aic": 2472.2104314094804,
+          "aic": 2472.2104314094795,
           "p50": 96.3,
           "p90": 105.2,
-          "rate_ratio_p90_vs_p50": 1.6046577592091371,
+          "rate_ratio_p90_vs_p50": 1.6046577592103513,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 19.438653438660367
+          "delta_aic": 19.438653438661277
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 771,
-          "aic": 2475.828403563947,
+          "aic": 2475.828403563948,
           "p50": 86.55,
           "p90": 92.25,
-          "rate_ratio_p90_vs_p50": 1.7121760931975079,
+          "rate_ratio_p90_vs_p50": 1.712176093198989,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 23.056625593127137
+          "delta_aic": 23.056625593129866
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 771,
-          "aic": 2551.211280792702,
+          "aic": 2551.2112807927006,
           "p50": 73.4,
           "p90": 78.3,
-          "rate_ratio_p90_vs_p50": 1.3256586907639683,
+          "rate_ratio_p90_vs_p50": 1.3256586907638743,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 98.43950282188189
+          "delta_aic": 98.43950282188234
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 771,
-          "aic": 2563.3390630065423,
+          "aic": 2563.3390630065405,
           "p50": 0.0,
           "p90": 2.0,
-          "rate_ratio_p90_vs_p50": 1.4423753425773358,
+          "rate_ratio_p90_vs_p50": 1.4423753425783017,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
           "delta_aic": 110.5672850357223
@@ -906,16 +906,16 @@
           "rate_ratio_p90_vs_p50": 1.0,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 122.85262179817073
+          "delta_aic": 122.85262179817255
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 766,
-          "aic": 2461.0802285871714,
+          "aic": 2461.080228587172,
           "p50": 96.35,
           "p90": 106.35,
-          "rate_ratio_p90_vs_p50": 1.8493433320615724,
+          "rate_ratio_p90_vs_p50": 1.8493433320615793,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F"
         },
@@ -923,10 +923,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 762,
-          "aic": 2444.28930357357,
+          "aic": 2444.2893035735706,
           "p50": 96.4,
           "p90": 106.2,
-          "rate_ratio_p90_vs_p50": 1.868669221361391,
+          "rate_ratio_p90_vs_p50": 1.868669221340953,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F"
         },
@@ -942,34 +942,34 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 342,
-          "aic": 1465.958166504792,
+          "aic": 1465.9581665047886,
           "p50": 91.30000000000001,
           "p90": 95.0,
-          "rate_ratio_p90_vs_p50": 1.5891220539749418,
+          "rate_ratio_p90_vs_p50": 1.5891220539856037,
           "label": "High temperature",
           "unit": "\u00b0F",
-          "delta_aic": 5.155209323645295
+          "delta_aic": 5.155209323641202
         },
         "low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 342,
-          "aic": 1508.80403235374,
+          "aic": 1508.8040323537393,
           "p50": 75.2,
           "p90": 78.8,
-          "rate_ratio_p90_vs_p50": 1.2531520809637926,
+          "rate_ratio_p90_vs_p50": 1.253152080963837,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 48.001075172593346
+          "delta_aic": 48.00107517259198
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 342,
-          "aic": 1460.8029571811467,
+          "aic": 1460.8029571811473,
           "p50": 82.5,
           "p90": 85.78,
-          "rate_ratio_p90_vs_p50": 1.7632980308726407,
+          "rate_ratio_p90_vs_p50": 1.7632980308742316,
           "label": "Average temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -978,70 +978,70 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 342,
-          "aic": 1477.970994467622,
+          "aic": 1477.9709944676197,
           "p50": 102.2,
           "p90": 110.3,
-          "rate_ratio_p90_vs_p50": 1.6562423096545897,
+          "rate_ratio_p90_vs_p50": 1.6562423096558312,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 17.168037286475283
+          "delta_aic": 17.168037286472327
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 342,
-          "aic": 1477.232075175197,
+          "aic": 1477.2320751751963,
           "p50": 90.07499999999999,
           "p90": 94.212,
-          "rate_ratio_p90_vs_p50": 1.2704039497407105,
+          "rate_ratio_p90_vs_p50": 1.2704039497407082,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 16.42911799405033
+          "delta_aic": 16.429117994048966
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 342,
-          "aic": 1510.5591979461963,
+          "aic": 1510.559197946196,
           "p50": 75.6,
           "p90": 79.7,
-          "rate_ratio_p90_vs_p50": 1.3509994177030469,
+          "rate_ratio_p90_vs_p50": 1.3509994177032316,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 49.7562407650496
+          "delta_aic": 49.75624076504869
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 342,
-          "aic": 1498.8116587249149,
+          "aic": 1498.8116587249147,
           "p50": 0.0,
           "p90": 5.0,
-          "rate_ratio_p90_vs_p50": 1.7552893810214374,
+          "rate_ratio_p90_vs_p50": 1.7552893810214436,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
-          "delta_aic": 38.00870154376821
+          "delta_aic": 38.0087015437673
         },
         "hi_hours_108": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 342,
-          "aic": 1506.4606581602065,
+          "aic": 1506.4606581602093,
           "p50": 0.0,
           "p90": 2.0,
-          "rate_ratio_p90_vs_p50": 1.6988733541563916,
+          "rate_ratio_p90_vs_p50": 1.6988733541297472,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 45.65770097905988
+          "delta_aic": 45.65770097906193
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1479.1752865956814,
+          "aic": 1479.1752865956794,
           "p50": 101.8,
           "p90": 110.3,
-          "rate_ratio_p90_vs_p50": 1.705468205013749,
+          "rate_ratio_p90_vs_p50": 1.7054682050139338,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F"
         },
@@ -1049,10 +1049,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 340,
-          "aic": 1477.2076556535135,
+          "aic": 1477.2076556535128,
           "p50": 101.8,
           "p90": 109.9,
-          "rate_ratio_p90_vs_p50": 1.5855382501720607,
+          "rate_ratio_p90_vs_p50": 1.585538250172027,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F"
         },
@@ -1070,10 +1070,10 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2827.729799111185,
+          "aic": 2827.72979911119,
           "p50": 89.0,
           "p90": 95.0,
-          "rate_ratio_p90_vs_p50": 2.3288242197395093,
+          "rate_ratio_p90_vs_p50": 2.3288242197379705,
           "label": "High temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -1082,97 +1082,97 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2996.20052046976,
+          "aic": 2996.200520469759,
           "p50": 71.0,
           "p90": 77.0,
-          "rate_ratio_p90_vs_p50": 1.5602809037894598,
+          "rate_ratio_p90_vs_p50": 1.560280903788656,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 168.4707213585748
+          "delta_aic": 168.47072135856888
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2855.2925473450387,
+          "aic": 2855.292547345033,
           "p50": 79.3,
           "p90": 84.8,
-          "rate_ratio_p90_vs_p50": 2.340729743092509,
+          "rate_ratio_p90_vs_p50": 2.3407297430918312,
           "label": "Average temperature",
           "unit": "\u00b0F",
-          "delta_aic": 27.562748233853654
+          "delta_aic": 27.562748233843195
         },
         "peak_heat_index_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2853.328311161753,
+          "aic": 2853.328311161752,
           "p50": 95.5,
           "p90": 107.2,
-          "rate_ratio_p90_vs_p50": 2.3746134851404914,
+          "rate_ratio_p90_vs_p50": 2.374613485140407,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 25.598512050567933
+          "delta_aic": 25.59851205056202
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2900.982494677647,
+          "aic": 2900.982494677649,
           "p50": 87.39,
           "p90": 93.122,
-          "rate_ratio_p90_vs_p50": 1.9226986250792704,
+          "rate_ratio_p90_vs_p50": 1.9226986250790759,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 73.25269556646208
+          "delta_aic": 73.2526955664589
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 3006.397908864881,
+          "aic": 3006.397908864882,
           "p50": 72.0,
           "p90": 77.0,
-          "rate_ratio_p90_vs_p50": 1.4398102008411038,
+          "rate_ratio_p90_vs_p50": 1.4398102008483904,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 178.66810975369617
+          "delta_aic": 178.66810975369208
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2974.37400615258,
+          "aic": 2974.374006152583,
           "p50": 0.0,
           "p90": 2.0,
-          "rate_ratio_p90_vs_p50": 1.4098752887038792,
+          "rate_ratio_p90_vs_p50": 1.4098752887038868,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
-          "delta_aic": 146.64420704139502
+          "delta_aic": 146.6442070413932
         },
         "hi_hours_108": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2999.4894742695415,
+          "aic": 2999.48947426954,
           "p50": 0.0,
           "p90": 0.0,
           "rate_ratio_p90_vs_p50": 1.0,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 171.75967515835646
+          "delta_aic": 171.7596751583501
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 2859.7703379935474,
+          "aic": 2859.77033799355,
           "p50": 95.3,
           "p90": 106.8,
-          "rate_ratio_p90_vs_p50": 2.3325863677134997,
+          "rate_ratio_p90_vs_p50": 2.332586367712609,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 32.0405388823624
+          "delta_aic": 32.040538882360124
         },
         "hi_3day_mean_f": {
           "status": "ok",
@@ -1181,22 +1181,22 @@
           "aic": 2895.093826554944,
           "p50": 95.2,
           "p90": 106.58000000000001,
-          "rate_ratio_p90_vs_p50": 2.328842299908439,
+          "rate_ratio_p90_vs_p50": 2.3288422999038554,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 67.36402744375891
+          "delta_aic": 67.36402744375391
         },
         "consecutive_hi108_days": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 779,
-          "aic": 3003.0688521512634,
+          "aic": 3003.0688521512657,
           "p50": 0.0,
           "p90": 0.0,
           "rate_ratio_p90_vs_p50": 1.0,
           "label": "Consecutive HI \u2265108\u00b0F days",
           "unit": "days",
-          "delta_aic": 175.3390530400784
+          "delta_aic": 175.33905304007567
         }
       },
       "jja": {
@@ -1204,34 +1204,34 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1646.400125144498,
+          "aic": 1646.4001251444963,
           "p50": 93.0,
           "p90": 96.0,
-          "rate_ratio_p90_vs_p50": 1.7563300988413295,
+          "rate_ratio_p90_vs_p50": 1.7563300988420194,
           "label": "High temperature",
           "unit": "\u00b0F",
-          "delta_aic": 5.764457603886967
+          "delta_aic": 5.7644576038919695
         },
         "low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1730.0391367695415,
+          "aic": 1730.0391367695402,
           "p50": 74.0,
           "p90": 79.0,
-          "rate_ratio_p90_vs_p50": 1.6425638835755665,
+          "rate_ratio_p90_vs_p50": 1.6425638835755985,
           "label": "Low temperature",
           "unit": "\u00b0F",
-          "delta_aic": 89.40346922893059
+          "delta_aic": 89.40346922893582
         },
         "average_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1640.635667540611,
+          "aic": 1640.6356675406043,
           "p50": 82.8,
           "p90": 87.0,
-          "rate_ratio_p90_vs_p50": 1.899780831663986,
+          "rate_ratio_p90_vs_p50": 1.8997808316626767,
           "label": "Average temperature",
           "unit": "\u00b0F",
           "delta_aic": 0.0
@@ -1240,97 +1240,97 @@
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1662.2531216917848,
+          "aic": 1662.2531216917864,
           "p50": 101.8,
           "p90": 111.2,
-          "rate_ratio_p90_vs_p50": 1.958274391652164,
+          "rate_ratio_p90_vs_p50": 1.9582743916521606,
           "label": "Peak heat index",
           "unit": "\u00b0F",
-          "delta_aic": 21.617454151173888
+          "delta_aic": 21.617454151182073
         },
         "regional_wbgt_max_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1701.0870298798086,
+          "aic": 1701.0870298798081,
           "p50": 91.14,
           "p90": 94.26,
-          "rate_ratio_p90_vs_p50": 1.0853959529912398,
+          "rate_ratio_p90_vs_p50": 1.0853959529927726,
           "label": "Outdoor WBGT",
           "unit": "\u00b0F",
-          "delta_aic": 60.45136233919766
+          "delta_aic": 60.4513623392038
         },
         "morning_low_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1736.021475014321,
+          "aic": 1736.0214750143232,
           "p50": 75.0,
           "p90": 79.0,
-          "rate_ratio_p90_vs_p50": 1.5289587415343766,
+          "rate_ratio_p90_vs_p50": 1.528958741534379,
           "label": "Overnight / morning low",
           "unit": "\u00b0F",
-          "delta_aic": 95.38580747370997
+          "delta_aic": 95.38580747371884
         },
         "hi_hours_105": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1686.6768798426638,
+          "aic": 1686.676879842664,
           "p50": 0.0,
           "p90": 8.0,
-          "rate_ratio_p90_vs_p50": 2.4771778170690104,
+          "rate_ratio_p90_vs_p50": 2.477177817069019,
           "label": "Hours with HI \u2265105\u00b0F",
           "unit": "hours",
-          "delta_aic": 46.04121230205283
+          "delta_aic": 46.04121230205965
         },
         "hi_hours_108": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1711.3839290697679,
+          "aic": 1711.3839290697674,
           "p50": 0.0,
           "p90": 4.0,
-          "rate_ratio_p90_vs_p50": 2.233959546692303,
+          "rate_ratio_p90_vs_p50": 2.2339595466934856,
           "label": "Hours with HI \u2265108\u00b0F",
           "unit": "hours",
-          "delta_aic": 70.74826152915693
+          "delta_aic": 70.74826152916307
         },
         "hi_2day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1660.1220616717305,
+          "aic": 1660.122061671721,
           "p50": 101.6,
           "p90": 111.1,
-          "rate_ratio_p90_vs_p50": 2.0852219876313387,
+          "rate_ratio_p90_vs_p50": 2.0852219876289273,
           "label": "2-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 19.486394131119596
+          "delta_aic": 19.48639413111664
         },
         "hi_3day_mean_f": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1674.8012515959279,
+          "aic": 1674.8012515959283,
           "p50": 101.5,
           "p90": 111.3,
-          "rate_ratio_p90_vs_p50": 2.0905557718402483,
+          "rate_ratio_p90_vs_p50": 2.0905557718428738,
           "label": "3-day mean peak HI",
           "unit": "\u00b0F",
-          "delta_aic": 34.16558405531691
+          "delta_aic": 34.16558405532396
         },
         "consecutive_hi108_days": {
           "status": "ok",
           "model": "negative_binomial",
           "n": 341,
-          "aic": 1721.2465524604872,
+          "aic": 1721.246552460489,
           "p50": 0.0,
           "p90": 3.0,
-          "rate_ratio_p90_vs_p50": 2.2068708885064687,
+          "rate_ratio_p90_vs_p50": 2.206870888506469,
           "label": "Consecutive HI \u2265108\u00b0F days",
           "unit": "days",
-          "delta_aic": 80.6108849198763
+          "delta_aic": 80.61088491988471
         }
       }
     }
