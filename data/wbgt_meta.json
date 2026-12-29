@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T21:45:39.870811+00:00",
+  "generated_at": "2026-12-29T19:05:18.751208+00:00",
   "source": "https://archive-api.open-meteo.com/v1/archive",
   "method": "Liljegren outdoor WBGT via ECMWF thermofeel; regional value is mean of configured parish-point daily maxima.",
   "models": [
@@ -8,8 +8,8 @@
   "timezone": "America/Chicago",
   "archive_lag_days": 5,
   "period_start": "2023-01-01",
-  "period_end": "2026-12-22",
-  "rows": 5788,
+  "period_end": "2026-12-23",
+  "rows": 5792,
   "regions": [
     "1",
     "2",
